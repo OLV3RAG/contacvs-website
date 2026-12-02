@@ -110,14 +110,13 @@ export default function PresentationCarousel({
     <section
       id="inicio"
       aria-label="Presentación de CVS"
-      className="overflow-x-hidden bg-[#18181B] pt-24 pb-0 text-[#FAF9F6] sm:pt-28 lg:pt-32"
+      className="overflow-x-hidden bg-transparent pt-24 pb-6 text-[#FAF9F6] sm:pt-28 sm:pb-10 lg:pt-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
         <RevealBlock>
-          <div className="overflow-hidden rounded-3xl border border-[#C5A059]/20 bg-[#121214] p-6 sm:p-10 lg:p-14">
-            {/* Top bar: counter and prev/next buttons */}
-            <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-800/90">
+          <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 sm:p-10">
+            <div className="mb-6 flex items-center justify-between gap-4">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] tabular-nums">
                 {currentSlide.counter}
               </span>
@@ -146,7 +145,7 @@ export default function PresentationCarousel({
             </div>
 
             {/* Slide Body */}
-            <div className="min-h-[250px] sm:min-h-[270px] flex flex-col justify-center">
+            <div className="flex flex-col justify-center">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={currentSlide.id}
@@ -226,7 +225,7 @@ export default function PresentationCarousel({
             </div>
 
             {/* Bottom Dot Indicators */}
-            <div className="flex items-center justify-center gap-3 pt-8 mt-8 border-t border-zinc-800/90">
+            <div className="mt-6 flex items-center justify-center gap-3">
               {SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 return (

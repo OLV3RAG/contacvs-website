@@ -40,7 +40,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#18181B] pt-6 text-[#FAF9F6] sm:pt-10">
+    <section className="relative overflow-hidden bg-transparent pt-4 text-[#FAF9F6] sm:pt-8">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {!imgError && (
           <img
@@ -50,7 +50,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             className="h-full w-full max-w-none object-cover opacity-30"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#18181B] via-[#18181B]/92 to-[#18181B]/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#18181B] via-[#18181B]/75 to-[#18181B]" />
 
         <motion.div
           animate={
@@ -91,7 +91,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
         />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pb-16 sm:gap-12 sm:px-6 sm:pb-24 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pb-10 sm:gap-12 sm:px-6 sm:pb-16 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <div className="min-w-0 max-w-3xl">
           <motion.div
             custom={0}
