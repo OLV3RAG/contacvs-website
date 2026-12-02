@@ -41,7 +41,10 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
 
   return (
     <section className="relative overflow-hidden bg-transparent pt-4 text-[#FAF9F6] sm:pt-8">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
+        aria-hidden="true"
+      >
         {!imgError && (
           <img
             src={heroStudio}
@@ -91,7 +94,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
         />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pb-10 sm:gap-12 sm:px-6 sm:pb-16 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <div className="min-w-0 max-w-3xl">
           <motion.div
             custom={0}
@@ -192,7 +195,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
       </div>
       <div
         aria-hidden="true"
-        className="h-16 border-t border-[#C5A059]/20 bg-gradient-to-b from-[#18181B] via-[#27272A]/10 to-[#FAF9F6] sm:h-24"
+        className="pointer-events-none h-32 w-full bg-[linear-gradient(180deg,#18181B_0%,#232220_22%,#4A4742_48%,#A6A198_72%,#E7E4DD_88%,#FAF9F6_100%)] sm:h-44 lg:h-52"
       />
     </section>
   );

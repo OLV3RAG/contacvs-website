@@ -29,7 +29,7 @@ const PILLARS = [
 
 export default function ValueProposition() {
   return (
-    <section className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28">
+    <section className="bg-[#FAF9F6] pt-6 pb-16 text-[#18181B] sm:pt-10 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
