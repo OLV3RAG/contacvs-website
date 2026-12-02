@@ -11,7 +11,7 @@ import WorkProcess from './components/WorkProcess';
 import TrustAndExperiences from './components/TrustAndExperiences';
 import ContactAndFooter from './components/ContactAndFooter';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
-import InstagramLatestSection from './components/InstagramLatestSection';
+import InstagramFeedSection from './components/InstagramFeedSection';
 import SplashScreen from './components/SplashScreen';
 import SuccessView from './components/SuccessView';
 import {
@@ -269,7 +269,7 @@ export default function App() {
 
               <TrustAndExperiences />
 
-              <InstagramLatestSection />
+              <InstagramFeedSection />
             </main>
 
             <ContactAndFooter

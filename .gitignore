@@ -4,5 +4,7 @@ dist/
 coverage/
 .DS_Store
 *.log
+# Local environment (never commit secrets)
+.env
 .env*
 !.env.example
