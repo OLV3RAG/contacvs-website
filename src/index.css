@@ -9,6 +9,18 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #18181b;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
   }
 }
 

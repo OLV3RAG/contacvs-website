@@ -138,11 +138,12 @@ export default function TaxDiagnosticWizard({
   return (
     <section
       id="diagnostico"
-      className="bg-white text-[#111111] py-20 sm:py-24 border-t border-zinc-200/80"
+      className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl">
         <RevealBlock className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF8F5] mb-5">
+          <div className="inline-flex rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF9F6] mb-5">
             <img
               src={logoClaro}
               alt="CVS · Servicios contables y fiscales"
@@ -152,7 +153,7 @@ export default function TaxDiagnosticWizard({
           <p className="text-xs font-semibold tracking-[0.2em] text-[#9A7833] uppercase mb-3">
             EVALUACIÓN PRELIMINAR
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#111111] text-balance mb-4">
+          <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl">
             Diagnóstico fiscal inicial
           </h2>
           <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">
@@ -164,7 +165,7 @@ export default function TaxDiagnosticWizard({
           <motion.div
             layout={!shouldReduceMotion}
             transition={{ duration: 0.35, ease: EXECUTIVE_EASE }}
-            className="bg-[#FAF8F5] border border-zinc-200 rounded-md p-6 sm:p-10 overflow-hidden"
+            className="bg-[#FAF9F6] border border-zinc-200 rounded-md p-6 sm:p-10 overflow-hidden"
           >
             {/* Top progress bar & step indicator */}
             <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-200">
@@ -186,7 +187,7 @@ export default function TaxDiagnosticWizard({
                       aria-current={isCurrent ? 'step' : undefined}
                       className={`h-2.5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isCurrent
-                          ? 'w-8 bg-[#A61C24]'
+                          ? 'w-8 bg-[#9E2A2B]'
                           : isCompleted
                             ? 'w-2.5 bg-[#C5A059] cursor-pointer'
                             : 'w-2.5 bg-zinc-300 cursor-default'
@@ -208,7 +209,7 @@ export default function TaxDiagnosticWizard({
                   animate="center"
                   exit="exit"
                 >
-                  <h3 className="font-serif text-2xl font-semibold text-[#111111] mb-2">
+                  <h3 className="font-serif text-2xl font-semibold text-[#18181B] mb-2">
                     ¿Qué aspectos te gustaría revisar?
                   </h3>
                   <p className="text-sm text-zinc-600 mb-6">
@@ -223,7 +224,7 @@ export default function TaxDiagnosticWizard({
                           key={aspect}
                           className={`flex items-start gap-3.5 p-4 rounded border cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] motion-reduce:active:scale-100 min-h-[56px] ${
                             checked
-                              ? 'bg-white border-[#A61C24] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#111111]'
+                              ? 'bg-white border-[#9E2A2B] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#18181B]'
                               : 'bg-white border-zinc-200 hover:border-[#C5A059]/70 text-zinc-800'
                           }`}
                         >
@@ -237,7 +238,7 @@ export default function TaxDiagnosticWizard({
                             aria-hidden="true"
                             className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors duration-200 ${
                               checked
-                                ? 'bg-[#A61C24] border-[#A61C24] text-white'
+                                ? 'bg-[#9E2A2B] border-[#9E2A2B] text-white'
                                 : 'bg-white border-zinc-300'
                             }`}
                           >
@@ -263,7 +264,7 @@ export default function TaxDiagnosticWizard({
                   animate="center"
                   exit="exit"
                 >
-                  <h3 className="font-serif text-2xl font-semibold text-[#111111] mb-2">
+                  <h3 className="font-serif text-2xl font-semibold text-[#18181B] mb-2">
                     ¿En qué régimen fiscal se encuentra tu empresa?
                   </h3>
                   <p className="text-sm text-zinc-600 mb-6">
@@ -278,7 +279,7 @@ export default function TaxDiagnosticWizard({
                           key={regime}
                           className={`flex items-start gap-3.5 p-4 rounded border cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] motion-reduce:active:scale-100 min-h-[56px] ${
                             selected
-                              ? 'bg-white border-[#A61C24] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#111111]'
+                              ? 'bg-white border-[#9E2A2B] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#18181B]'
                               : 'bg-white border-zinc-200 hover:border-[#C5A059]/70 text-zinc-800'
                           }`}
                         >
@@ -293,11 +294,11 @@ export default function TaxDiagnosticWizard({
                           <span
                             aria-hidden="true"
                             className={`mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                              selected ? 'border-[#A61C24]' : 'border-zinc-300'
+                              selected ? 'border-[#9E2A2B]' : 'border-zinc-300'
                             }`}
                           >
                             {selected && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#A61C24]" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#9E2A2B]" />
                             )}
                           </span>
                           <span className="text-sm font-medium leading-snug">
@@ -320,7 +321,7 @@ export default function TaxDiagnosticWizard({
                   animate="center"
                   exit="exit"
                 >
-                  <h3 className="font-serif text-2xl font-semibold text-[#111111] mb-2">
+                  <h3 className="font-serif text-2xl font-semibold text-[#18181B] mb-2">
                     ¿Quieres agendar o prefieres una llamada?
                   </h3>
                   <p className="text-sm text-zinc-600 mb-6">
@@ -335,7 +336,7 @@ export default function TaxDiagnosticWizard({
                           key={pref}
                           className={`flex items-center gap-3.5 p-4 rounded border cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] motion-reduce:active:scale-100 min-h-[56px] ${
                             selected
-                              ? 'bg-white border-[#A61C24] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#111111]'
+                              ? 'bg-white border-[#9E2A2B] shadow-[0_0_0_2px_rgba(197,160,89,0.2)] text-[#18181B]'
                               : 'bg-white border-zinc-200 hover:border-[#C5A059]/70 text-zinc-800'
                           }`}
                         >
@@ -350,11 +351,11 @@ export default function TaxDiagnosticWizard({
                           <span
                             aria-hidden="true"
                             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-200 ${
-                              selected ? 'border-[#A61C24]' : 'border-zinc-300'
+                              selected ? 'border-[#9E2A2B]' : 'border-zinc-300'
                             }`}
                           >
                             {selected && (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#A61C24]" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#9E2A2B]" />
                             )}
                           </span>
                           <span className="text-sm font-medium">{pref}</span>
@@ -375,7 +376,7 @@ export default function TaxDiagnosticWizard({
                   animate="center"
                   exit="exit"
                 >
-                  <h3 className="font-serif text-2xl font-semibold text-[#111111] mb-2">
+                  <h3 className="font-serif text-2xl font-semibold text-[#18181B] mb-2">
                     Resumen de tu diagnóstico inicial
                   </h3>
                   <p className="text-sm text-zinc-600 mb-6">
@@ -387,7 +388,7 @@ export default function TaxDiagnosticWizard({
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7833] mb-1">
                         Aspectos a revisar
                       </p>
-                      <p className="text-sm text-[#111111] font-medium">
+                      <p className="text-sm text-[#18181B] font-medium">
                         {state.aspects.join(' · ')}
                       </p>
                     </div>
@@ -396,7 +397,7 @@ export default function TaxDiagnosticWizard({
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7833] mb-1">
                         Régimen fiscal
                       </p>
-                      <p className="text-sm text-[#111111] font-medium">
+                      <p className="text-sm text-[#18181B] font-medium">
                         {state.regime}
                       </p>
                     </div>
@@ -405,7 +406,7 @@ export default function TaxDiagnosticWizard({
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7833] mb-1">
                         Preferencia de contacto
                       </p>
-                      <p className="text-sm text-[#111111] font-medium">
+                      <p className="text-sm text-[#18181B] font-medium">
                         {state.contactPreference}
                       </p>
                     </div>
@@ -430,7 +431,7 @@ export default function TaxDiagnosticWizard({
                         href={whatsappRedirectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A61C24] hover:underline whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E2A2B] hover:underline whitespace-nowrap shrink-0"
                       >
                         <span>Abrir chat en WhatsApp</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -450,7 +451,7 @@ export default function TaxDiagnosticWizard({
             </AnimatePresence>
 
             {stepError && (
-              <p role="alert" className="mt-4 text-sm font-medium text-[#A61C24]">
+              <p role="alert" className="mt-4 text-sm font-medium text-[#9E2A2B]">
                 {stepError}
               </p>
             )}
@@ -471,7 +472,7 @@ export default function TaxDiagnosticWizard({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] text-sm font-semibold rounded bg-[#111111] hover:bg-zinc-800 text-white transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] text-sm font-semibold rounded bg-[#18181B] hover:bg-zinc-800 text-white transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 cursor-pointer whitespace-nowrap"
                 >
                   <span>Siguiente</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -480,7 +481,7 @@ export default function TaxDiagnosticWizard({
                 <button
                   type="button"
                   onClick={handleSendDiagnostic}
-                  className={`inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] text-sm font-semibold rounded cursor-pointer whitespace-nowrap ${PRIMARY_CTA_CLASS}`}
+                  className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded px-6 py-2.5 text-sm font-semibold cursor-pointer sm:w-auto ${PRIMARY_CTA_CLASS}`}
                 >
                   <span>Enviar solicitud</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -489,6 +490,7 @@ export default function TaxDiagnosticWizard({
             </div>
           </motion.div>
         </RevealBlock>
+        </div>
       </div>
     </section>
   );

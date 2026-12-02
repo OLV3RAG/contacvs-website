@@ -110,11 +110,12 @@ export default function PresentationCarousel({
     <section
       id="presentacion"
       aria-label="Presentación de CVS"
-      className="bg-[#18181B] text-[#FAF8F5] py-16 sm:py-24 border-y border-zinc-800/80"
+      className="bg-[#18181B] py-14 text-[#FAF9F6] sm:py-20 lg:py-28"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
         <RevealBlock>
-          <div className="bg-[#111111] border border-zinc-800 rounded-md p-6 sm:p-12 shadow-sm overflow-hidden">
+          <div className="overflow-hidden rounded-3xl border border-[#C5A059]/20 bg-[#121214] p-6 shadow-sm sm:p-12">
             {/* Top bar: counter and prev/next buttons */}
             <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-800/90">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] tabular-nums">
@@ -126,19 +127,19 @@ export default function PresentationCarousel({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Diapositiva anterior"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium text-zinc-200 border border-zinc-700 hover:border-[#C5A059] hover:text-[#FAF8F5] rounded transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded border border-zinc-700 px-3.5 py-2 text-xs font-medium text-zinc-200 transition-all duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Anterior</span>
+                  <span className="hidden sm:inline">Anterior</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleNext}
                   aria-label="Siguiente diapositiva"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium text-zinc-200 border border-zinc-700 hover:border-[#C5A059] hover:text-[#FAF8F5] rounded transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-1.5 rounded border border-zinc-700 px-3.5 py-2 text-xs font-medium text-zinc-200 transition-all duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
                 >
-                  <span>Siguiente</span>
+                  <span className="hidden sm:inline">Siguiente</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -156,21 +157,21 @@ export default function PresentationCarousel({
                   exit="exit"
                 >
                   {currentSlide.hasMonogram ? (
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 text-center md:text-left py-2">
-                      <div className="rounded-xl overflow-hidden bg-black border border-[#C5A059]/30 shrink-0">
+                    <div className="flex flex-col items-center justify-center gap-8 py-2 text-center md:flex-row md:gap-12 md:text-left">
+                      <div className="min-w-0 max-w-xl">
+                        <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#FAF9F6] sm:text-4xl lg:text-5xl">
+                          {currentSlide.title}
+                        </h2>
+                        <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
+                          {currentSlide.body}
+                        </p>
+                      </div>
+                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#C5A059]/30 bg-black">
                         <img
                           src={logoOscuro}
                           alt="CVS · Servicios contables y fiscales"
-                          className="w-44 h-44 object-contain block"
+                          className="block h-36 w-36 object-contain sm:h-44 sm:w-44"
                         />
-                      </div>
-                      <div className="max-w-xl">
-                        <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F5] mb-4 text-balance">
-                          {currentSlide.title}
-                        </h2>
-                        <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
-                          {currentSlide.body}
-                        </p>
                       </div>
                     </div>
                   ) : (
@@ -181,7 +182,7 @@ export default function PresentationCarousel({
                         </p>
                       )}
 
-                      <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FAF8F5] mb-4 text-balance">
+                      <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#FAF9F6] mb-4 text-balance">
                         {currentSlide.title}
                       </h2>
 
@@ -194,7 +195,7 @@ export default function PresentationCarousel({
                           {currentSlide.bullets.map((bullet) => (
                             <li
                               key={bullet}
-                              className="flex items-stretch gap-3.5 text-sm sm:text-base text-[#FAF8F5]"
+                              className="flex items-stretch gap-3.5 text-sm sm:text-base text-[#FAF9F6]"
                             >
                               <span
                                 className="w-0.5 bg-[#C5A059] shrink-0"
@@ -211,7 +212,7 @@ export default function PresentationCarousel({
                           <button
                             type="button"
                             onClick={onRequestAdvisory}
-                            className={`inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold rounded cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
+                            className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded px-6 py-3 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] sm:w-auto ${PRIMARY_CTA_CLASS}`}
                           >
                             <span>Solicitar asesoría</span>
                             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -251,6 +252,7 @@ export default function PresentationCarousel({
             </div>
           </div>
         </RevealBlock>
+        </div>
       </div>
     </section>
   );

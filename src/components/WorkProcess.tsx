@@ -23,14 +23,14 @@ export default function WorkProcess() {
   return (
     <section
       id="proceso"
-      className="bg-[#FAF8F5] text-[#111111] py-20 sm:py-24 border-t border-zinc-200/80"
+      className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RevealBlock className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#9A7833] uppercase mb-3">
-            METODOLOGÍA DE ATENCIÓN
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+            Metodología de atención
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#111111] text-balance">
+          <h2 className="text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl xl:text-6xl">
             Así trabajamos contigo
           </h2>
         </RevealBlock>
@@ -49,7 +49,7 @@ export default function WorkProcess() {
             className="hidden lg:block origin-left absolute top-8 left-[7%] right-[7%] h-px bg-gradient-to-r from-[#C5A059]/35 via-[#C5A059]/70 to-[#C5A059]/35"
           />
 
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 lg:gap-3 relative">
+          <ol className="relative grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-7 lg:gap-3">
             {PROCESS_STEPS.map((item, idx) => (
               <motion.li
                 key={item.number}
@@ -69,7 +69,7 @@ export default function WorkProcess() {
                   delay: shouldReduceMotion ? 0 : idx * STAGGER_STEP,
                   ease: EXECUTIVE_EASE,
                 }}
-                className="relative flex lg:flex-col items-center lg:text-center gap-4 lg:gap-4 bg-white lg:bg-transparent p-4 lg:p-2 rounded border lg:border-0 border-zinc-200/80"
+                className="relative flex min-w-0 items-center gap-4 rounded border border-zinc-200/80 bg-white p-4 lg:flex-col lg:border-0 lg:bg-transparent lg:p-2 lg:text-center"
               >
                 <motion.div
                   initial={{
@@ -86,11 +86,11 @@ export default function WorkProcess() {
                     delay: shouldReduceMotion ? 0 : idx * STAGGER_STEP + 0.05,
                     ease: BOUNCE_EASE,
                   }}
-                  className="w-12 h-12 rounded-full bg-[#111111] text-[#C5A059] flex items-center justify-center font-semibold text-base tabular-nums shrink-0 border-2 border-[#C5A059]/70 shadow-xs"
+                  className="w-12 h-12 rounded-full bg-[#18181B] text-[#C5A059] flex items-center justify-center font-semibold text-base tabular-nums shrink-0 border-2 border-[#C5A059]/70 shadow-xs"
                 >
                   {item.number}
                 </motion.div>
-                <p className="text-sm font-semibold text-[#111111] leading-snug">
+                <p className="text-balance text-sm font-semibold leading-snug text-[#18181B]">
                   {item.label}
                 </p>
               </motion.li>

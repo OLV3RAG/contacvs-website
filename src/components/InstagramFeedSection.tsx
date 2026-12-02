@@ -27,9 +27,9 @@ function PostMedia({ post }: { post: InstagramPost }) {
   const caption = cleanCaption(post.caption);
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden bg-[#111111]">
+    <div className="relative aspect-[4/5] overflow-hidden bg-[#18181B]">
       {failed || !post.mediaUrl ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2c2c2c] via-[#111111] to-[#3d3220] px-6">
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2c2c2c] via-[#18181B] to-[#3d3220] px-6">
           <p className="text-center text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-[#C5A059]">
             CONTA CVS · @contacvs
           </p>
@@ -78,7 +78,7 @@ function PostCard({ post }: { post: InstagramPost }) {
           </time>
         ) : null}
         {caption ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-zinc-700">{caption}</p>
+          <p className="line-clamp-3 break-words text-sm leading-relaxed text-zinc-700">{caption}</p>
         ) : (
           <p className="line-clamp-3 text-sm leading-relaxed text-zinc-500">
             Orientación contable y fiscal de ContaCVS.
@@ -88,7 +88,7 @@ function PostCard({ post }: { post: InstagramPost }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-[#A61C24] transition-colors duration-200 hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+          className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-[#9E2A2B] transition-colors duration-200 hover:text-[#18181B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
         >
           Ver publicación ↗
         </a>
@@ -119,7 +119,7 @@ export default function InstagramFeedSection() {
       id="instagram"
       aria-labelledby="instagram-heading"
       aria-busy={loading}
-      className="border-t border-zinc-200/80 bg-[#FAF8F5] py-20 text-[#111111] sm:py-24"
+      className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -129,7 +129,7 @@ export default function InstagramFeedSection() {
             </p>
             <h2
               id="instagram-heading"
-              className="text-balance font-serif text-3xl font-semibold text-[#111111] sm:text-4xl"
+              className="text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl"
             >
               Últimas publicaciones en Instagram
             </h2>
@@ -138,17 +138,17 @@ export default function InstagramFeedSection() {
             href={INSTAGRAM_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-colors duration-200 hover:border-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] sm:w-auto"
           >
             Seguir @contacvs ↗
           </a>
         </RevealBlock>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
           {loading
             ? [0, 1, 2].map((slot) => <SkeletonCard key={slot} />)
             : posts.map((post, index) => (
-                <RevealBlock key={post.id} delay={index * 0.08} className="h-full">
+                <RevealBlock key={post.id} delay={index * 0.08} className="h-full min-w-0">
                   <PostCard post={post} />
                 </RevealBlock>
               ))}

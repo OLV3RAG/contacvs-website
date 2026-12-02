@@ -29,28 +29,28 @@ const PILLARS = [
 
 export default function ValueProposition() {
   return (
-    <section className="bg-[#FAF8F5] text-[#111111] py-20 sm:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RevealBlock className="max-w-3xl mx-auto text-center mb-14">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#9A7833] uppercase mb-3">
-            ENFOQUE EMPRESARIAL
+    <section className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+            Enfoque empresarial
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#111111] text-balance mb-4">
+          <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl xl:text-6xl">
             Una mejor forma de llevar tus finanzas
           </h2>
-          <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">
+          <p className="text-base leading-relaxed text-zinc-600 sm:text-lg">
             Del trabajo reactivo a una gestión contable y fiscal organizada, con
             seguimiento y claridad.
           </p>
         </RevealBlock>
 
         {/* Comparison Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+        <div className="mb-16 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:gap-8">
           {/* Card 1: Reactive */}
-          <RevealBlock delay={0}>
+          <RevealBlock delay={0} className="h-full min-w-0">
             <div className={`h-full bg-white border border-zinc-200/90 rounded-md p-7 sm:p-9 ${SPOTLIGHT_CARD_CLASS}`}>
               <span aria-hidden="true" className={SPOTLIGHT_GLOW_OVERLAY_CLASS} />
-              <h3 className="relative font-serif text-2xl font-semibold text-[#111111] mb-6">
+              <h3 className="relative font-serif text-2xl font-semibold text-[#18181B] mb-6">
                 Cuando todo se resuelve al final
               </h3>
               <ul className="relative space-y-5">
@@ -60,7 +60,7 @@ export default function ValueProposition() {
                     className="flex items-stretch gap-4 text-sm sm:text-base text-zinc-700 leading-relaxed"
                   >
                     <span
-                      className="w-0.5 bg-[#A61C24] shrink-0"
+                      className="w-0.5 bg-[#9E2A2B] shrink-0"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -71,14 +71,14 @@ export default function ValueProposition() {
           </RevealBlock>
 
           {/* Card 2: With CVS */}
-          <RevealBlock delay={STAGGER_STEP}>
+          <RevealBlock delay={STAGGER_STEP} className="h-full min-w-0">
             <div className={`h-full bg-white border border-[#C5A059] rounded-md p-7 sm:p-9 ${SPOTLIGHT_CARD_CLASS}`}>
               <span aria-hidden="true" className={SPOTLIGHT_GLOW_OVERLAY_CLASS} />
               <div className="relative flex items-center justify-between gap-4 mb-6">
-                <h3 className="font-serif text-2xl font-semibold text-[#A61C24]">
+                <h3 className="font-serif text-2xl font-semibold text-[#9E2A2B]">
                   Con el acompañamiento de CVS
                 </h3>
-                <div className="rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF8F5] shrink-0">
+                <div className="rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF9F6] shrink-0">
                   <img
                     src={logoClaro}
                     alt="CVS"
@@ -106,16 +106,16 @@ export default function ValueProposition() {
 
         {/* 5 Pillars Block */}
         <div className="pt-8 border-t border-zinc-200/80">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
             {PILLARS.map((pillar, idx) => (
-              <RevealBlock key={pillar} delay={idx * STAGGER_STEP}>
+              <RevealBlock key={pillar} delay={idx * STAGGER_STEP} className="h-full min-w-0">
                 <div className={`h-full bg-white border border-zinc-200/80 rounded-md p-5 flex items-center gap-3.5 ${SPOTLIGHT_CARD_CLASS}`}>
                   <span aria-hidden="true" className={SPOTLIGHT_GLOW_OVERLAY_CLASS} />
                   <Sparkles
-                    className="relative w-5 h-5 text-[#A61C24] shrink-0"
+                    className="relative w-5 h-5 text-[#9E2A2B] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="relative text-sm font-semibold text-[#111111] leading-snug">
+                  <span className="relative text-sm font-semibold text-[#18181B] leading-snug">
                     {pillar}
                   </span>
                 </div>

@@ -17,7 +17,7 @@ export default function SuccessView({
   return (
     <section
       aria-labelledby="success-view-title"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#000000] via-[#0B0B0D] to-[#161617] text-[#FAF8F5] px-4 sm:px-6 pt-24 pb-16"
+      className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#000000] via-[#0B0B0D] to-[#161617] text-[#FAF9F6] px-4 sm:px-6 pt-24 pb-16"
     >
       <motion.div
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 16 }}
@@ -72,7 +72,7 @@ export default function SuccessView({
 
         <h1
           id="success-view-title"
-          className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-[#FAF8F5] text-balance leading-[1.15] mb-5"
+          className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-[#FAF9F6] text-balance leading-[1.15] mb-5"
         >
           ¡Solicitud preparada con éxito!
         </h1>
@@ -100,7 +100,7 @@ export default function SuccessView({
           <button
             type="button"
             onClick={onReturnHome}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] text-sm font-semibold rounded-full bg-[#A61C24] hover:bg-[#8E161D] text-white transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(166,28,36,0.38)] active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] text-sm font-semibold rounded-full bg-[#9E2A2B] hover:bg-[#7C2122] text-white transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(158,42,43,0.38)] active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Regresar a la página principal</span>

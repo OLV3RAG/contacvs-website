@@ -29,7 +29,7 @@ interface ContactAndFooterProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-4 py-3 text-sm bg-[#111111] text-[#FAF8F5] placeholder:text-zinc-500 border border-zinc-700 rounded focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]';
+  'w-full px-4 py-3 text-sm bg-[#18181B] text-[#FAF9F6] placeholder:text-zinc-500 border border-zinc-700 rounded focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]';
 
 export default function ContactAndFooter({
   selectedService,
@@ -179,14 +179,15 @@ export default function ContactAndFooter({
   return (
     <footer
       id="contacto"
-      className="bg-[#111111] text-[#FAF8F5] pt-20 pb-12 border-t border-zinc-800/80"
+      className="bg-[#18181B] pb-24 pt-14 text-[#FAF9F6] sm:pb-16 sm:pt-20 lg:pt-28"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl">
         <RevealBlock className="text-center mb-12">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] uppercase mb-3">
             CONTACTO DIRECTO
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F5] text-balance mb-4">
+          <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#FAF9F6] sm:text-4xl lg:text-5xl">
             Agenda una asesoría fiscal
           </h2>
           <p className="text-base text-zinc-300 leading-relaxed">
@@ -202,7 +203,7 @@ export default function ContactAndFooter({
               />
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-xs sm:text-sm font-medium text-[#FAF8F5] hover:text-[#C5A059] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                className="text-xs sm:text-sm font-medium text-[#FAF9F6] hover:text-[#C5A059] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -211,7 +212,7 @@ export default function ContactAndFooter({
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copiar correo oficial de CVS"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-[#FAF8F5] transition-colors duration-200 cursor-pointer py-0.5 px-1.5 rounded-full hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-[#FAF9F6] transition-colors duration-200 cursor-pointer py-0.5 px-1.5 rounded-full hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
               >
                 {emailCopied ? (
                   <>
@@ -243,7 +244,7 @@ export default function ContactAndFooter({
                 className="w-11 h-11 text-[#C5A059] mx-auto mb-4"
                 aria-hidden="true"
               />
-              <h3 className="font-serif text-2xl font-semibold text-[#FAF8F5] mb-3">
+              <h3 className="font-serif text-2xl font-semibold text-[#FAF9F6] mb-3">
                 Solicitud preparada para WhatsApp
               </h3>
               <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-lg mx-auto mb-6">
@@ -271,7 +272,7 @@ export default function ContactAndFooter({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-medium text-[#FAF8F5] border border-zinc-600 hover:border-[#C5A059] rounded transition-colors duration-200 cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-medium text-[#FAF9F6] border border-zinc-600 hover:border-[#C5A059] rounded transition-colors duration-200 cursor-pointer"
                 >
                   Enviar otra solicitud
                 </button>
@@ -462,8 +463,8 @@ export default function ContactAndFooter({
                       aria-hidden="true"
                       className={`w-5 h-5 rounded border flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#C5A059] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#18181B] ${
                         formData.privacyAccepted
-                          ? 'bg-[#A61C24] border-[#A61C24] text-white'
-                          : 'bg-[#111111] border-zinc-600 peer-hover:border-[#C5A059]'
+                          ? 'bg-[#9E2A2B] border-[#9E2A2B] text-white'
+                          : 'bg-[#18181B] border-zinc-600 peer-hover:border-[#C5A059]'
                       }`}
                     >
                       {formData.privacyAccepted && <Check className="w-3.5 h-3.5" />}
@@ -480,7 +481,7 @@ export default function ContactAndFooter({
                       type="button"
                       onClick={() => setShowPrivacyInfo((prev) => !prev)}
                       aria-expanded={showPrivacyInfo}
-                      className="text-[#C5A059] underline underline-offset-2 hover:text-[#FAF8F5] cursor-pointer"
+                      className="text-[#C5A059] underline underline-offset-2 hover:text-[#FAF9F6] cursor-pointer"
                     >
                       Aviso de Privacidad
                     </button>
@@ -560,6 +561,7 @@ export default function ContactAndFooter({
             © 2026 CVS · Servicios Contables y Fiscales
           </p>
         </div>
+        </div>
       </div>
 
       {/* Privacy Notice Modal (ARCO Rights) */}
@@ -591,7 +593,7 @@ export default function ContactAndFooter({
                   </p>
                   <h3
                     id="privacy-modal-title"
-                    className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF8F5]"
+                    className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF9F6]"
                   >
                     Aviso de Privacidad
                   </h3>
@@ -600,7 +602,7 @@ export default function ContactAndFooter({
                   type="button"
                   onClick={() => setShowPrivacyInfo(false)}
                   aria-label="Cerrar Aviso de Privacidad"
-                  className="p-2 rounded-lg text-zinc-400 hover:text-[#FAF8F5] hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="p-2 rounded-lg text-zinc-400 hover:text-[#FAF9F6] hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -608,7 +610,7 @@ export default function ContactAndFooter({
 
               <div className="mt-5 space-y-3.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 <p>
-                  <strong className="text-[#FAF8F5]">
+                  <strong className="text-[#FAF9F6]">
                     CVS · Servicios Contables y Fiscales
                   </strong>{' '}
                   resguarda tus datos personales de contacto de forma confidencial y
@@ -622,7 +624,7 @@ export default function ContactAndFooter({
                   datos, puedes escribirnos directamente a{' '}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-[#C5A059] font-medium underline underline-offset-2 hover:text-[#FAF8F5]"
+                    className="text-[#C5A059] font-medium underline underline-offset-2 hover:text-[#FAF9F6]"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -634,7 +636,7 @@ export default function ContactAndFooter({
                 <button
                   type="button"
                   onClick={() => setShowPrivacyInfo(false)}
-                  className="px-5 py-2.5 text-xs font-semibold rounded bg-[#A61C24] hover:bg-[#8E161D] text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+                  className="px-5 py-2.5 text-xs font-semibold rounded bg-[#9E2A2B] hover:bg-[#7C2122] text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
                 >
                   Entendido
                 </button>

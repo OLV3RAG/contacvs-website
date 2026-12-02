@@ -52,16 +52,16 @@ export default function TrustAndExperiences() {
   return (
     <section
       id="confianza"
-      className="bg-white text-[#111111] py-20 sm:py-24 border-t border-zinc-200/80"
+      className="bg-[#FAF9F6] py-14 text-[#18181B] sm:py-20 lg:py-28"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Illustrative Cases */}
         <div className="mb-20">
           <RevealBlock className="max-w-3xl mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] text-[#9A7833] uppercase mb-3">
               ESCENARIOS FRECUENTES
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#111111] text-balance mb-3">
+            <h2 className="mb-3 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl xl:text-6xl">
               Experiencias empresariales
             </h2>
             <p className="text-sm text-zinc-600">
@@ -70,17 +70,17 @@ export default function TrustAndExperiences() {
             </p>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:gap-8">
             {ILLUSTRATIVE_CASES.map((item, idx) => (
-              <RevealBlock key={item.title} delay={idx * STAGGER_STEP}>
+              <RevealBlock key={item.title} delay={idx * STAGGER_STEP} className="h-full min-w-0">
                 <article
-                  className={`h-full bg-[#FAF8F5] border border-zinc-200/90 rounded-md p-7 sm:p-9 ${SPOTLIGHT_CARD_CLASS}`}
+                  className={`h-full min-w-0 bg-white border border-black/[0.06] rounded-3xl p-7 sm:p-9 ${SPOTLIGHT_CARD_CLASS}`}
                 >
                   <span aria-hidden="true" className={SPOTLIGHT_GLOW_OVERLAY_CLASS} />
                   <p className="relative text-xs font-semibold tracking-[0.16em] uppercase text-[#8A6A28] mb-2 tabular-nums">
                     Escenario ilustrativo 0{idx + 1}
                   </p>
-                  <h3 className="relative font-serif text-2xl font-semibold text-[#111111] mb-4">
+                  <h3 className="relative font-serif text-2xl font-semibold text-[#18181B] mb-4">
                     {item.title} ({item.tag})
                   </h3>
                   <p className="relative text-sm sm:text-base text-zinc-700 leading-relaxed">
@@ -95,20 +95,20 @@ export default function TrustAndExperiences() {
         {/* Trust Block */}
         <div className="pt-14 border-t border-zinc-200/80">
           <RevealBlock className="max-w-2xl mb-10">
-            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#111111]">
+            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#18181B]">
               Confianza en cada paso
             </h3>
           </RevealBlock>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
             {TRUST_PILLARS.map(({ title, description, Icon }, idx) => (
-              <RevealBlock key={title} delay={idx * STAGGER_STEP}>
+              <RevealBlock key={title} delay={idx * STAGGER_STEP} className="h-full min-w-0">
                 <div
-                  className={`h-full bg-[#FAF8F5] border border-zinc-200/90 rounded-md p-6 ${SPOTLIGHT_CARD_CLASS}`}
+                  className={`h-full min-w-0 bg-white border border-black/[0.06] rounded-3xl p-6 ${SPOTLIGHT_CARD_CLASS}`}
                 >
                   <span aria-hidden="true" className={SPOTLIGHT_GLOW_OVERLAY_CLASS} />
                   <Icon className="relative w-7 h-7 text-[#C5A059] mb-4" aria-hidden="true" />
-                  <h4 className="relative font-serif text-lg font-semibold text-[#111111] mb-2">
+                  <h4 className="relative font-serif text-lg font-semibold text-[#18181B] mb-2">
                     {title}
                   </h4>
                   <p className="relative text-sm text-zinc-600 leading-relaxed">

@@ -1,15 +1,22 @@
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS } from './MotionPrimitives';
+import heroStudio from '../assets/images/hero_accounting_studio_1794782016170.jpg';
 import {
   DEFAULT_WHATSAPP_MESSAGE,
   buildWhatsAppUrl,
 } from '../utils/fiscalLogic';
+import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS } from './MotionPrimitives';
 
 interface HeroSectionProps {
   onScheduleClick: () => void;
 }
+
+const STRATEGIC_FOCUS = [
+  'Contabilidad ordenada para decidir con respaldo.',
+  'Criterio fiscal antes de que el calendario apriete.',
+  'Acompañamiento cercano en cada cierre.',
+];
 
 export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
@@ -35,22 +42,19 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   return (
     <section
       id="inicio"
-      className="relative bg-[#111111] text-[#FAF8F5] pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden"
+      className="relative overflow-hidden bg-[#18181B] pt-28 pb-14 text-[#FAF9F6] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28"
     >
-      {/* Subtle architectural background with dark gradient scrim */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {!imgError && (
           <img
-            src="/src/assets/images/hero_accounting_studio_1794782016170.jpg"
+            src={heroStudio}
             alt=""
-            referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover opacity-30"
+            className="h-full w-full max-w-none object-cover opacity-30"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#111111] via-[#111111]/92 to-[#111111]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#18181B] via-[#18181B]/92 to-[#18181B]/75" />
 
-        {/* Ambient Living Orbs */}
         <motion.div
           animate={
             shouldReduceMotion
@@ -67,7 +71,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="absolute -top-24 -left-16 w-[26rem] h-[26rem] rounded-full bg-[#C5A059]/15 blur-3xl animate-pulse"
+          className="absolute -top-24 -left-16 h-[26rem] w-[26rem] rounded-full bg-[#C5A059]/15 blur-3xl"
         />
         <motion.div
           animate={
@@ -86,24 +90,22 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="absolute -bottom-24 right-[8%] w-[24rem] h-[24rem] rounded-full bg-[#A61C24]/15 blur-3xl animate-pulse"
+          className="absolute -bottom-24 right-[8%] h-[24rem] w-[24rem] rounded-full bg-[#9E2A2B]/15 blur-3xl"
         />
-
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111111] to-transparent" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+        <div className="min-w-0 max-w-3xl">
           <motion.div
             custom={0}
             initial="hidden"
             animate="visible"
             variants={itemVariants}
-            className="flex items-center gap-3 mb-6"
+            className="mb-6 flex items-center gap-3"
           >
             <span className="h-px w-8 bg-[#C5A059]" aria-hidden="true" />
-            <p className="text-xs sm:text-sm font-semibold tracking-[0.24em] text-[#C5A059] uppercase">
-              CLARIDAD PARA DECIDIR
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A059] sm:text-sm">
+              CVS · Servicios contables y fiscales
             </p>
           </motion.div>
 
@@ -112,7 +114,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             initial="hidden"
             animate="visible"
             variants={itemVariants}
-            className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.12] tracking-tight text-[#FAF8F5] text-balance mb-6"
+            className="mb-6 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#FAF9F6] sm:text-4xl lg:text-5xl xl:text-6xl"
           >
             Tu empresa merece cuentas claras y decisiones seguras.
           </motion.h1>
@@ -122,7 +124,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             initial="hidden"
             animate="visible"
             variants={itemVariants}
-            className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-10"
+            className="mb-8 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
             Contabilidad empresarial y asesoría fiscal con atención cercana, criterio
             profesional y una visión integral de tu negocio.
@@ -133,27 +135,63 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             initial="hidden"
             animate="visible"
             variants={itemVariants}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
           >
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+              Enfoque estratégico
+            </p>
+            <ul className="space-y-3">
+              {STRATEGIC_FOCUS.map((item) => (
+                <li key={item} className="flex items-stretch gap-3.5 text-sm leading-relaxed text-[#FAF9F6] sm:text-base">
+                  <span className="w-0.5 shrink-0 bg-[#C5A059]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+
+        <motion.aside
+          custom={4}
+          initial="hidden"
+          animate="visible"
+          variants={itemVariants}
+          className="min-w-0 rounded-3xl border border-[#C5A059]/25 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+            Contacto y diagnóstico
+          </p>
+          <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#FAF9F6] sm:text-3xl">
+            Elige cómo quieres empezar.
+          </h2>
+          <p className="mt-3 mb-6 text-base leading-relaxed text-zinc-300">
+            Agenda una asesoría, habla con un especialista o recorre un diagnóstico
+            fiscal preliminar.
+          </p>
+          <div className="flex flex-col gap-3">
             <button
               type="button"
               onClick={onScheduleClick}
-              className={`inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] text-sm font-semibold rounded cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
+              className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded px-7 py-3.5 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
             >
               <span>Agenda una asesoría fiscal</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-
             <a
               href={specialistWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-7 py-3.5 min-h-[48px] text-sm font-semibold text-[#FAF8F5] border border-white/75 hover:bg-white hover:text-[#111111] rounded transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded border border-white/75 px-7 py-3.5 text-sm font-semibold text-[#FAF9F6] transition-all duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-white hover:text-[#18181B] active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
             >
               Habla con un especialista
             </a>
-          </motion.div>
-        </div>
+            <a
+              href="#diagnostico"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded border border-[#C5A059]/40 px-7 py-3.5 text-sm font-semibold text-[#C5A059] transition-colors duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+            >
+              Iniciar diagnóstico fiscal
+            </a>
+          </div>
+        </motion.aside>
       </div>
     </section>
   );

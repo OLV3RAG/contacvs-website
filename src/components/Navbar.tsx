@@ -75,24 +75,24 @@ export default function Navbar({
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] border-b ${
         scrolled || menuOpen
-          ? 'backdrop-blur-md bg-[#111111]/90 border-[#C5A059]/30 shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
+          ? 'backdrop-blur-md bg-[#18181B]/90 border-[#C5A059]/30 shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
           : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8 lg:px-8">
         <a
           href="#inicio"
           onClick={(e) => handleSectionLinkClick(e, 'inicio')}
-          className="inline-flex items-center gap-2.5 text-[10px] sm:text-xs md:text-sm font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-[#FAF8F5] hover:text-[#C5A059] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
+          className="inline-flex min-w-0 items-center gap-2.5 text-[10px] font-semibold tracking-[0.12em] text-[#FAF9F6] transition-colors duration-200 hover:text-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059] sm:text-xs md:text-sm md:tracking-[0.14em]"
         >
-          <span className="rounded-lg overflow-hidden shrink-0 bg-black border border-[#C5A059]/25">
+          <span className="shrink-0 overflow-hidden rounded-lg border border-[#C5A059]/25 bg-black">
             <img
               src={logoOscuro}
               alt="Logotipo CVS"
-              className="h-9 w-auto object-contain block"
+              className="block h-9 w-auto object-contain"
             />
           </span>
-          <span>CVS · SERVICIOS CONTABLES Y FISCALES</span>
+          <span className="hidden truncate sm:inline">CVS · SERVICIOS CONTABLES Y FISCALES</span>
         </a>
 
         <nav
@@ -104,7 +104,7 @@ export default function Navbar({
               key={link.href}
               href={link.href}
               onClick={(e) => handleSectionLinkClick(e, link.id)}
-              className="hover:text-[#FAF8F5] transition-colors duration-200 whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
+              className="hover:text-[#FAF9F6] transition-colors duration-200 whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059]"
             >
               {link.label}
             </a>
@@ -126,7 +126,7 @@ export default function Navbar({
             aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-zinc-700 text-[#FAF8F5] hover:border-[#C5A059] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded border border-zinc-700 text-[#FAF9F6] transition-colors hover:border-[#C5A059] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] lg:hidden"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -149,7 +149,7 @@ export default function Navbar({
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleSectionLinkClick(e, link.id)}
-                  className="px-3 py-3 text-sm font-medium text-zinc-200 hover:text-[#C5A059] hover:bg-zinc-900/70 rounded transition-colors"
+                  className="flex min-h-[48px] items-center rounded px-3 py-3 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-900/70 hover:text-[#C5A059]"
                 >
                   {link.label}
                 </a>
@@ -159,7 +159,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleCtaClick}
-                className={`w-full py-3 px-4 text-sm font-semibold rounded cursor-pointer ${PRIMARY_CTA_CLASS}`}
+                className={`min-h-[48px] w-full rounded px-4 py-3 text-sm font-semibold cursor-pointer ${PRIMARY_CTA_CLASS}`}
               >
                 Agenda una asesoría fiscal
               </button>
@@ -169,7 +169,7 @@ export default function Navbar({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="w-full py-2.5 px-4 text-sm font-medium rounded border border-zinc-700 hover:border-[#25D366] text-[#FAF8F5] inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 px-4 text-sm font-medium rounded border border-zinc-700 hover:border-[#25D366] text-[#FAF9F6] inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <span>Contacto directo por WhatsApp</span>
@@ -210,7 +210,7 @@ export default function Navbar({
         <motion.div
           data-testid="reading-progress-bar"
           style={{ scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress }}
-          className="h-full w-full origin-left bg-gradient-to-r from-[#C5A059] via-[#E0B96B] to-[#A61C24]"
+          className="h-full w-full origin-left bg-gradient-to-r from-[#C5A059] via-[#E0B96B] to-[#9E2A2B]"
         />
       </div>
     </header>

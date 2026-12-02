@@ -12,6 +12,7 @@ import TrustAndExperiences from './components/TrustAndExperiences';
 import ContactAndFooter from './components/ContactAndFooter';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
 import InstagramFeedSection from './components/InstagramFeedSection';
+import { ToneBridge } from './components/MotionPrimitives';
 import SplashScreen from './components/SplashScreen';
 import SuccessView from './components/SuccessView';
 import {
@@ -233,7 +234,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#111111]">
+      <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#18181B]">
         <Navbar
           onNavigateContact={handleGoToContact}
           onNavigateSection={handleNavigateSection}
@@ -253,6 +254,8 @@ export default function App() {
 
               <PresentationCarousel onRequestAdvisory={handleGoToContact} />
 
+              <ToneBridge />
+
               <ValueProposition />
 
               <ServicesCatalog
@@ -271,6 +274,8 @@ export default function App() {
 
               <InstagramFeedSection />
             </main>
+
+            <ToneBridge direction="light-to-dark" />
 
             <ContactAndFooter
               key={`contact-${formResetKey}`}
