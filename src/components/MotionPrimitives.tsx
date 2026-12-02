@@ -56,15 +56,19 @@ export function ToneBridge({
 }: {
   direction?: 'dark-to-light' | 'light-to-dark';
 }) {
-  const tone =
-    direction === 'dark-to-light'
-      ? 'bg-gradient-to-b from-[#18181B] via-[#27272A]/10 to-[#FAF9F6]'
-      : 'bg-gradient-to-b from-[#FAF9F6] via-[#27272A]/10 to-[#18181B]';
+  if (direction === 'light-to-dark') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-20 w-full bg-[linear-gradient(180deg,#FAF9F6_0%,#D6D2C9_35%,#5C5852_70%,#18181B_100%)] sm:h-28"
+      />
+    );
+  }
 
   return (
     <div
       aria-hidden="true"
-      className={`h-16 border-t border-[#C5A059]/20 sm:h-24 ${tone}`}
+      className="h-16 border-t border-[#C5A059]/20 bg-gradient-to-b from-[#18181B] to-[#FAF9F6] sm:h-24"
     />
   );
 }
