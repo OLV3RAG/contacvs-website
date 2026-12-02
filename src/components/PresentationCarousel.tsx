@@ -108,14 +108,14 @@ export default function PresentationCarousel({
 
   return (
     <section
-      id="presentacion"
+      id="inicio"
       aria-label="Presentación de CVS"
-      className="bg-[#18181B] py-14 text-[#FAF9F6] sm:py-20 lg:py-28"
+      className="overflow-x-hidden bg-[#18181B] pt-24 pb-0 text-[#FAF9F6] sm:pt-28 lg:pt-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
         <RevealBlock>
-          <div className="overflow-hidden rounded-3xl border border-[#C5A059]/20 bg-[#121214] p-6 shadow-sm sm:p-12">
+          <div className="overflow-hidden rounded-3xl border border-[#C5A059]/20 bg-[#121214] p-6 sm:p-10 lg:p-14">
             {/* Top bar: counter and prev/next buttons */}
             <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-800/90">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] tabular-nums">
@@ -157,7 +157,7 @@ export default function PresentationCarousel({
                   exit="exit"
                 >
                   {currentSlide.hasMonogram ? (
-                    <div className="flex flex-col items-center justify-center gap-8 py-2 text-center md:flex-row md:gap-12 md:text-left">
+                    <div className="flex flex-col items-center justify-center gap-6 py-2 text-center md:flex-row md:text-left">
                       <div className="min-w-0 max-w-xl">
                         <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#FAF9F6] sm:text-4xl lg:text-5xl">
                           {currentSlide.title}

@@ -250,11 +250,10 @@ export default function App() {
         ) : (
           <>
             <main className="flex-1">
-              <HeroSection onScheduleClick={handleGoToContact} />
-
-              <PresentationCarousel onRequestAdvisory={handleGoToContact} />
-
-              <ToneBridge />
+              <div className="bg-[#18181B]">
+                <PresentationCarousel onRequestAdvisory={handleGoToContact} />
+                <HeroSection onScheduleClick={handleGoToContact} />
+              </div>
 
               <ValueProposition />
 

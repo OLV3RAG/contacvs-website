@@ -40,10 +40,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   };
 
   return (
-    <section
-      id="inicio"
-      className="relative overflow-hidden bg-[#18181B] pt-28 pb-14 text-[#FAF9F6] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28"
-    >
+    <section className="relative overflow-hidden bg-[#18181B] pt-6 text-[#FAF9F6] sm:pt-10">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {!imgError && (
           <img
@@ -94,7 +91,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
         />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pb-16 sm:gap-12 sm:px-6 sm:pb-24 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <div className="min-w-0 max-w-3xl">
           <motion.div
             custom={0}
@@ -193,6 +190,10 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
           </div>
         </motion.aside>
       </div>
+      <div
+        aria-hidden="true"
+        className="h-16 border-t border-[#C5A059]/20 bg-gradient-to-b from-[#18181B] via-[#27272A]/10 to-[#FAF9F6] sm:h-24"
+      />
     </section>
   );
 }
