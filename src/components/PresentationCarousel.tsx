@@ -110,12 +110,12 @@ export default function PresentationCarousel({
     <section
       id="inicio"
       aria-label="Presentación de CVS"
-      className="overflow-x-hidden bg-transparent pt-24 pb-6 text-[#FAF9F6] sm:pt-28 sm:pb-10 lg:pt-32"
+      className="relative z-10 overflow-x-hidden bg-transparent pt-24 pb-6 text-[#FAF9F6] sm:pt-28 sm:pb-8 lg:pt-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
         <RevealBlock>
-          <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 sm:p-10">
+          <div>
             <div className="mb-6 flex items-center justify-between gap-4">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] tabular-nums">
                 {currentSlide.counter}

@@ -250,10 +250,10 @@ export default function App() {
         ) : (
           <>
             <main className="flex-1">
-              <div className="relative overflow-hidden bg-[#18181B]">
+              <section className="relative isolate overflow-hidden bg-[#18181B]">
                 <PresentationCarousel onRequestAdvisory={handleGoToContact} />
                 <HeroSection onScheduleClick={handleGoToContact} />
-              </div>
+              </section>
 
               <ValueProposition />
 
