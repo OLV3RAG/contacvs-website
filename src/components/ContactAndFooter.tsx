@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react';
-import { Check, CheckCircle2, ChevronDown, Copy, ExternalLink, Mail, X } from 'lucide-react';
+import { Check, CheckCircle2, ChevronDown, Copy, ExternalLink, Mail, Snowflake, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   CONTACT_EMAIL,
@@ -19,6 +19,16 @@ import {
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS, RevealBlock } from './MotionPrimitives';
 import { InstagramIcon, TikTokIcon } from './SocialIcons';
 import logoOscuro from '../assets/images/logo-negro.png';
+import { CHRISTMAS_THEME_ENABLED, SEASON_CONFIG } from '../config/season';
+import AmbientSnow from './AmbientSnow';
+import ChristmasTree from './ChristmasTree';
+import {
+  CandyCaneIcon,
+  CandyStripe,
+  HangingOrnaments,
+  SeasonSeal,
+  SeasonWreath,
+} from './SeasonOrnaments';
 
 interface ContactAndFooterProps {
   selectedService: ServiceInterest;
@@ -26,6 +36,8 @@ interface ContactAndFooterProps {
   diagnosticBadgeActive: boolean;
   nameInputRef: RefObject<HTMLInputElement | null>;
   onCompleteWhatsAppSubmit: (whatsappUrl: string) => void;
+  ambientSnowActive?: boolean;
+  onToggleAmbientSnow?: () => void;
 }
 
 const INPUT_CLASS =
@@ -37,6 +49,8 @@ export default function ContactAndFooter({
   diagnosticBadgeActive,
   nameInputRef,
   onCompleteWhatsAppSubmit,
+  ambientSnowActive = true,
+  onToggleAmbientSnow,
 }: ContactAndFooterProps) {
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
@@ -179,9 +193,25 @@ export default function ContactAndFooter({
   return (
     <footer
       id="contacto"
-      className="bg-[#18181B] pb-24 pt-14 text-[#FAF9F6] sm:pb-16 sm:pt-20 lg:pt-28"
+      className="relative bg-[#18181B] pb-24 pt-14 text-[#FAF9F6] sm:pb-16 sm:pt-20 lg:pt-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {CHRISTMAS_THEME_ENABLED && (
+        <>
+          <AmbientSnow active={ambientSnowActive} seed={2027} />
+          <HangingOrnaments
+            side="left"
+            className="left-4 scale-[0.7] sm:left-10 sm:scale-100 lg:left-16"
+          />
+          <HangingOrnaments
+            side="right"
+            className="right-4 scale-[0.7] sm:right-10 sm:scale-100 lg:right-16"
+          />
+          {/* Suben por encima del botón flotante de WhatsApp para que ninguno quede tapado. */}
+          <ChristmasTree className="pointer-events-none absolute bottom-40 left-2 z-0 h-20 w-auto max-w-none opacity-35 sm:left-6 sm:h-36 lg:left-12 lg:h-48" />
+          <ChristmasTree className="pointer-events-none absolute bottom-40 right-2 z-0 h-20 w-auto max-w-none opacity-35 sm:right-6 sm:h-36 lg:right-12 lg:h-48" />
+        </>
+      )}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl">
         <RevealBlock className="text-center mb-12">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#C5A059] uppercase mb-3">
@@ -232,6 +262,29 @@ export default function ContactAndFooter({
             </div>
           </div>
         </RevealBlock>
+
+        {CHRISTMAS_THEME_ENABLED && (
+          <div className="relative mb-8 overflow-hidden border border-[#C5A059]/30 bg-black/35 px-5 pb-5 pt-6 text-left sm:px-6">
+            <CandyStripe className="absolute inset-x-0 top-0 h-1" />
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+                {SEASON_CONFIG.noticeTitle}
+              </p>
+              <CandyCaneIcon className="h-5 w-5 shrink-0" />
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+              {SEASON_CONFIG.noticeText}
+            </p>
+            <a
+              href={buildWhatsAppUrl(SEASON_CONFIG.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded border border-[#C5A059]/40 px-5 py-3 text-sm font-semibold text-[#C5A059] transition-colors duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] sm:w-auto"
+            >
+              Revisar cierre fiscal
+            </a>
+          </div>
+        )}
 
         <RevealBlock delay={0.08}>
           {submittedResult ? (
@@ -510,13 +563,20 @@ export default function ContactAndFooter({
 
         {/* Minimalist Footer */}
         <div className="mt-16 pt-8 border-t border-zinc-800/90 text-center space-y-3">
-          <div className="inline-flex rounded-lg overflow-hidden bg-black border border-[#C5A059]/25 mx-auto">
-            <img
-              src={logoOscuro}
+          {CHRISTMAS_THEME_ENABLED ? (
+            <SeasonSeal
               alt="CVS · Servicios contables y fiscales"
-              className="h-14 w-auto object-contain block"
+              className="mx-auto h-9 w-9 sm:h-10 sm:w-10"
             />
-          </div>
+          ) : (
+            <div className="inline-flex rounded-lg overflow-hidden bg-black border border-[#C5A059]/25 mx-auto">
+              <img
+                src={logoOscuro}
+                alt="CVS · Servicios contables y fiscales"
+                className="h-14 w-auto object-contain block"
+              />
+            </div>
+          )}
           <p className="text-xs sm:text-sm text-zinc-400">
             Contabilidad empresarial · Asesoría fiscal · Facturación y nómina
           </p>
@@ -560,6 +620,30 @@ export default function ContactAndFooter({
           <p className="text-[11px] text-zinc-500 pt-1">
             © 2026 CVS · Servicios Contables y Fiscales
           </p>
+
+          {CHRISTMAS_THEME_ENABLED && onToggleAmbientSnow && (
+            <div className="relative mx-auto mt-3 h-[5.8rem] w-[5.5rem]">
+              {/* La corona cierra el pie de página y enmarca el interruptor de la nevada. */}
+              <SeasonWreath className="pointer-events-none absolute inset-0 h-full w-full" />
+              <button
+                type="button"
+                onClick={onToggleAmbientSnow}
+                aria-pressed={ambientSnowActive}
+                aria-label={
+                  ambientSnowActive
+                    ? 'Desactivar ambiente invernal'
+                    : 'Activar ambiente invernal'
+                }
+                className={`absolute left-1/2 top-[2.75rem] inline-flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${
+                  ambientSnowActive
+                    ? 'border-[#C5A059]/40 text-[#C5A059]'
+                    : 'border-zinc-700 text-zinc-500'
+                }`}
+              >
+                <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
         </div>
       </div>

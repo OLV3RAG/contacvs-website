@@ -14,7 +14,11 @@ import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
 import InstagramFeedSection from './components/InstagramFeedSection';
 import { ToneBridge } from './components/MotionPrimitives';
 import SplashScreen from './components/SplashScreen';
+import SeasonalSplash from './components/SeasonalSplash';
+import AmbientSnow from './components/AmbientSnow';
+import SantaSleigh from './components/SantaSleigh';
 import SuccessView from './components/SuccessView';
+import { CHRISTMAS_THEME_ENABLED } from './config/season';
 import {
   CONTACT_EMAIL as GLOBAL_CONTACT_EMAIL,
   DEFAULT_WHATSAPP_MESSAGE,
@@ -39,6 +43,7 @@ export default function App() {
   const [prefilledMessage, setPrefilledMessage] = useState('');
   const [diagnosticBadgeActive, setDiagnosticBadgeActive] = useState(false);
   const [formResetKey, setFormResetKey] = useState(0);
+  const [ambientSnowActive, setAmbientSnowActive] = useState(true);
 
   const [activeView, setActiveView] = useState<'landing' | 'success'>(() =>
     typeof window !== 'undefined' && isSuccessViewHash(window.location.hash)
@@ -105,8 +110,14 @@ export default function App() {
       iconLink.rel = 'icon';
       document.head.appendChild(iconLink);
     }
-    iconLink.type = 'image/png';
-    iconLink.href = logoOscuro;
+    // En temporada se usa el favicon navideño de /public; fuera de ella vuelve el logotipo habitual.
+    if (CHRISTMAS_THEME_ENABLED) {
+      iconLink.type = 'image/jpeg';
+      iconLink.href = `${import.meta.env.BASE_URL}favicon-navidad.jpg`;
+    } else {
+      iconLink.type = 'image/png';
+      iconLink.href = logoOscuro;
+    }
   }, []);
 
   useEffect(() => {
@@ -234,6 +245,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SeasonalSplash />
       <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#18181B]">
         <Navbar
           onNavigateContact={handleGoToContact}
@@ -251,6 +263,12 @@ export default function App() {
           <>
             <main className="flex-1">
               <section className="relative isolate overflow-hidden bg-[#18181B]">
+                {CHRISTMAS_THEME_ENABLED && (
+                  <>
+                    <AmbientSnow active={ambientSnowActive} seed={2026} fadeBottom />
+                    <SantaSleigh />
+                  </>
+                )}
                 <PresentationCarousel onRequestAdvisory={handleGoToContact} />
                 <HeroSection onScheduleClick={handleGoToContact} />
               </section>
@@ -283,6 +301,8 @@ export default function App() {
               diagnosticBadgeActive={diagnosticBadgeActive}
               nameInputRef={nameInputRef}
               onCompleteWhatsAppSubmit={handleCompleteWhatsAppSubmit}
+              ambientSnowActive={ambientSnowActive}
+              onToggleAmbientSnow={() => setAmbientSnowActive((current) => !current)}
             />
 
             <FloatingWhatsAppButton />

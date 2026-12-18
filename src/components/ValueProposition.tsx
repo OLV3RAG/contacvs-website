@@ -6,6 +6,8 @@ import {
   STAGGER_STEP,
 } from './MotionPrimitives';
 import logoClaro from '../assets/images/logo.png';
+import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import { SeasonSeal } from './SeasonOrnaments';
 
 const REACTIVE_ITEMS = [
   'Documentos dispersos y pendientes difíciles de identificar.',
@@ -78,13 +80,17 @@ export default function ValueProposition() {
                 <h3 className="font-serif text-2xl font-semibold text-[#9E2A2B]">
                   Con el acompañamiento de CVS
                 </h3>
-                <div className="rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF9F6] shrink-0">
-                  <img
-                    src={logoClaro}
-                    alt="CVS"
-                    className="w-12 h-12 object-contain block"
-                  />
-                </div>
+                {CHRISTMAS_THEME_ENABLED ? (
+                  <SeasonSeal alt="CVS" className="h-14 w-14" />
+                ) : (
+                  <div className="rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF9F6] shrink-0">
+                    <img
+                      src={logoClaro}
+                      alt="CVS"
+                      className="w-12 h-12 object-contain block"
+                    />
+                  </div>
+                )}
               </div>
               <ul className="relative space-y-5">
                 {CVS_ITEMS.map((item) => (

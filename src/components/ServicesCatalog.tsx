@@ -1,6 +1,8 @@
 import { ArrowRight, BookOpen, Calculator, FileCheck2, Receipt } from 'lucide-react';
 import type { ServiceInterest } from '../utils/fiscalLogic';
 import { RevealBlock, STAGGER_STEP } from './MotionPrimitives';
+import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import { FourPointStar } from './SeasonOrnaments';
 
 interface ServicesCatalogProps {
   onSelectService: (service: ServiceInterest) => void;
@@ -78,12 +80,18 @@ export default function ServicesCatalog({
 
             return (
               <RevealBlock key={service.title} delay={idx * STAGGER_STEP} className="h-full min-w-0">
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgb(0,0,0,0.08)] motion-reduce:hover:translate-y-0">
+                <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.06] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgb(0,0,0,0.08)] motion-reduce:hover:translate-y-0 ${CHRISTMAS_THEME_ENABLED ? 'hover:border-[#C5A059]/40' : ''}`}>
                   <div className="relative flex h-28 items-center justify-between overflow-hidden border-b border-[#C5A059]/20 bg-[#18181B] px-6 sm:h-32">
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.18),transparent_65%)]"
                     />
+                    {CHRISTMAS_THEME_ENABLED && (
+                      <FourPointStar
+                        className="season-breathe pointer-events-none absolute right-3.5 top-3.5 h-3 w-3 text-[#C5A059]"
+                        style={{ animationDelay: `${-idx * 0.9}s` }}
+                      />
+                    )}
                     <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C5A059]/30 bg-white/[0.05] text-[#C5A059] transition-all duration-300 group-hover:scale-105 group-hover:border-[#C5A059]/60 motion-reduce:group-hover:scale-100">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>

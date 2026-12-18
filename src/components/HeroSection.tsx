@@ -7,6 +7,8 @@ import {
   buildWhatsAppUrl,
 } from '../utils/fiscalLogic';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS } from './MotionPrimitives';
+import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import ChristmasTree from './ChristmasTree';
 
 interface HeroSectionProps {
   onScheduleClick: () => void;
@@ -94,6 +96,9 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
         />
       </div>
 
+      {/* La posición y el tamaño por ancho de pantalla viven en .season-hero-tree (index.css). */}
+      {CHRISTMAS_THEME_ENABLED && <ChristmasTree className="season-hero-tree" />}
+
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <div className="min-w-0 max-w-3xl">
           <motion.div
@@ -171,10 +176,13 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             <button
               type="button"
               onClick={onScheduleClick}
-              className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded px-7 py-3.5 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
+              className={`relative inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 overflow-hidden rounded px-7 py-3.5 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
             >
-              <span>Agenda una asesoría fiscal</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span className="relative z-[1]">Agenda una asesoría fiscal</span>
+              <ArrowRight className="relative z-[1] h-4 w-4" aria-hidden="true" />
+              {CHRISTMAS_THEME_ENABLED && (
+                <span aria-hidden="true" className="season-cta-shimmer" />
+              )}
             </button>
             <a
               href={specialistWhatsappUrl}

@@ -16,6 +16,9 @@ import {
   buildWhatsAppUrl,
 } from '../utils/fiscalLogic';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS } from './MotionPrimitives';
+import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import ChristmasLights from './ChristmasLights';
+import { SeasonSeal } from './SeasonOrnaments';
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
 import logoOscuro from '../assets/images/logo-negro.png';
 
@@ -85,13 +88,17 @@ export default function Navbar({
           onClick={(e) => handleSectionLinkClick(e, 'inicio')}
           className="inline-flex min-w-0 items-center gap-2.5 text-[10px] font-semibold tracking-[0.12em] text-[#FAF9F6] transition-colors duration-200 hover:text-[#C5A059] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A059] sm:text-xs md:text-sm md:tracking-[0.14em]"
         >
-          <span className="shrink-0 overflow-hidden rounded-lg border border-[#C5A059]/25 bg-black">
-            <img
-              src={logoOscuro}
-              alt="Logotipo CVS"
-              className="block h-9 w-auto object-contain"
-            />
-          </span>
+          {CHRISTMAS_THEME_ENABLED ? (
+            <SeasonSeal alt="Logotipo CVS" className="h-9 w-9 sm:h-10 sm:w-10" />
+          ) : (
+            <span className="shrink-0 overflow-hidden rounded-lg border border-[#C5A059]/25 bg-black">
+              <img
+                src={logoOscuro}
+                alt="Logotipo CVS"
+                className="block h-9 w-auto object-contain"
+              />
+            </span>
+          )}
           <span className="hidden truncate sm:inline">CVS · SERVICIOS CONTABLES Y FISCALES</span>
         </a>
 
@@ -203,9 +210,20 @@ export default function Navbar({
       </AnimatePresence>
 
       {/* Top Reading Progress Bar */}
+      {CHRISTMAS_THEME_ENABLED && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-gradient-to-r from-transparent via-[#C5A059]/40 to-transparent"
+        />
+      )}
+
+      {CHRISTMAS_THEME_ENABLED && !menuOpen && <ChristmasLights />}
+
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[2px] bg-white/5 pointer-events-none overflow-hidden"
+        className={`pointer-events-none absolute inset-x-0 h-[2px] overflow-hidden bg-white/5 ${
+          CHRISTMAS_THEME_ENABLED ? 'bottom-px' : 'bottom-0'
+        }`}
       >
         <motion.div
           data-testid="reading-progress-bar"

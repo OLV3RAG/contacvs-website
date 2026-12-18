@@ -3,6 +3,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS, RevealBlock } from './MotionPrimitives';
 import logoOscuro from '../assets/images/logo-negro.png';
+// Copia optimizada (720 px) de "Logo navideño CVS.png", recortada a formato cuadrado.
+import logoNavidad from '../assets/images/logo-navideno-cvs.jpg';
+import { CHRISTMAS_THEME_ENABLED } from '../config/season';
 
 interface PresentationCarouselProps {
   onRequestAdvisory: () => void;
@@ -158,6 +161,15 @@ export default function PresentationCarousel({
                   {currentSlide.hasMonogram ? (
                     <div className="flex flex-col items-center justify-center gap-6 py-2 text-center md:flex-row md:text-left">
                       <div className="min-w-0 max-w-xl">
+                        {CHRISTMAS_THEME_ENABLED && (
+                          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
+                            <span
+                              aria-hidden="true"
+                              className="season-breathe inline-block h-1.5 w-1.5 rounded-full bg-[#C5A059]"
+                            />
+                            Cierre de año · 2026
+                          </p>
+                        )}
                         <h2 className="mb-4 text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#FAF9F6] sm:text-4xl lg:text-5xl">
                           {currentSlide.title}
                         </h2>
@@ -165,13 +177,25 @@ export default function PresentationCarousel({
                           {currentSlide.body}
                         </p>
                       </div>
-                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#C5A059]/30 bg-black">
-                        <img
-                          src={logoOscuro}
-                          alt="CVS · Servicios contables y fiscales"
-                          className="block h-36 w-36 object-contain sm:h-44 sm:w-44"
-                        />
-                      </div>
+                      {CHRISTMAS_THEME_ENABLED ? (
+                        <div className="shrink-0 rounded-2xl border border-[#C5A059]/30 bg-[#FAF9F6] p-3">
+                          <img
+                            src={logoNavidad}
+                            alt="CVS · Servicios contables y fiscales"
+                            width={720}
+                            height={720}
+                            className="block max-h-40 w-auto object-contain mix-blend-multiply sm:max-h-48"
+                          />
+                        </div>
+                      ) : (
+                        <div className="shrink-0 overflow-hidden rounded-xl border border-[#C5A059]/30 bg-black">
+                          <img
+                            src={logoOscuro}
+                            alt="CVS · Servicios contables y fiscales"
+                            className="block h-36 w-36 object-contain sm:h-44 sm:w-44"
+                          />
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="max-w-2xl">

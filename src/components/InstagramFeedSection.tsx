@@ -4,6 +4,8 @@ import { INSTAGRAM_PROFILE_URL } from '../data/instagramFallback';
 import { useInstagramFeed } from '../hooks/useInstagramFeed';
 import type { InstagramPost } from '../types/instagram';
 import { RevealBlock } from './MotionPrimitives';
+import { CHRISTMAS_THEME_ENABLED, SEASON_CONFIG } from '../config/season';
+import { CandyCaneIcon } from './SeasonOrnaments';
 
 function cleanCaption(caption: string): string {
   return caption.replace(/\s+/g, ' ').trim();
@@ -69,7 +71,7 @@ function PostCard({ post }: { post: InstagramPost }) {
   const href = post.permalink || INSTAGRAM_PROFILE_URL;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)]">
+    <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] ${CHRISTMAS_THEME_ENABLED ? 'transition-colors duration-300 hover:border-[#C5A059]/40' : ''}`}>
       <PostMedia post={post} />
       <div className="flex flex-1 flex-col gap-3 p-5">
         {dateLabel ? (
@@ -124,9 +126,19 @@ export default function InstagramFeedSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
-              ACTUALIDAD Y TIPS FISCALES
-            </p>
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
+                ACTUALIDAD Y TIPS FISCALES
+              </p>
+              {CHRISTMAS_THEME_ENABLED && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="rounded-full border border-[#C5A059]/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
+                    {SEASON_CONFIG.badge}
+                  </span>
+                  <CandyCaneIcon className="h-[18px] w-[18px] shrink-0" />
+                </span>
+              )}
+            </div>
             <h2
               id="instagram-heading"
               className="text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-[#18181B] sm:text-4xl lg:text-5xl"

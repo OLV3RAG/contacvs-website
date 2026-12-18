@@ -58,19 +58,266 @@
   animation: waRingPulse 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+@keyframes season-logo-in {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.season-logo-in {
+  animation: season-logo-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes season-shimmer-pass {
+  0% {
+    transform: translateX(-170%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(460%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.season-shimmer-once {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(250, 249, 246, 0.04) 36%,
+    rgba(197, 160, 89, 0.55) 50%,
+    rgba(250, 249, 246, 0.06) 64%,
+    transparent 100%
+  );
+  animation: season-shimmer-pass 1.6s ease-in-out 0.2s both;
+}
+
+@keyframes season-cta-shimmer {
+  0%,
+  68% {
+    transform: translateX(-180%) skewX(-18deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(520%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.season-cta-shimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(197, 160, 89, 0.16) 42%,
+    rgba(250, 249, 246, 0.55) 50%,
+    rgba(197, 160, 89, 0.16) 58%,
+    transparent 100%
+  );
+  animation: season-cta-shimmer 5s ease-in-out infinite;
+}
+
+@keyframes season-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.season-breathe {
+  animation: season-breathe 3.8s ease-in-out infinite;
+}
+
+/* Copos: cada uno vive en un carril de alto completo para animar la caída solo con transform. */
+@keyframes season-fall {
+  from {
+    transform: translate3d(0, -6%, 0);
+  }
+  to {
+    transform: translate3d(var(--season-drift, 0px), 102%, 0);
+  }
+}
+
+.season-snow-lane {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100%;
+  animation: season-fall 34s linear infinite;
+  will-change: transform;
+}
+
+.season-snow[data-paused='true'] * {
+  animation-play-state: paused;
+}
+
+@keyframes season-sway {
+  from {
+    transform: translateX(calc(var(--season-sway, 16px) * -1));
+  }
+  to {
+    transform: translateX(var(--season-sway, 16px));
+  }
+}
+
+.season-snow-sway {
+  display: inline-block;
+  animation: season-sway 8s ease-in-out infinite alternate;
+}
+
+@keyframes season-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.season-snow-spin {
+  animation: season-spin 40s linear infinite;
+}
+
+/* Trineo: cruza de izquierda a derecha en ligera diagonal ascendente y espera fuera de cuadro. */
+@keyframes season-sleigh-flight {
+  0% {
+    transform: translate3d(-105%, 38px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    transform: translate3d(calc(100vw + 5%), -22px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.season-sleigh {
+  opacity: 0;
+  animation: season-sleigh-flight 26s linear 2.4s infinite;
+  will-change: transform;
+}
+
+@keyframes season-sleigh-bob {
+  from {
+    transform: translateY(-2.5px);
+  }
+  to {
+    transform: translateY(2.5px);
+  }
+}
+
+.season-sleigh-bob {
+  animation: season-sleigh-bob 2.8s ease-in-out infinite alternate;
+}
+
+/* Esferas colgantes: balanceo desde el punto de amarre del hilo. */
+@keyframes season-hang {
+  from {
+    transform: rotate(-3.2deg);
+  }
+  to {
+    transform: rotate(3.2deg);
+  }
+}
+
+.season-hang {
+  transform-origin: top center;
+  animation: season-hang 5.6s ease-in-out infinite alternate;
+}
+
+/* Árbol del hero: discreto tras el texto en pantallas chicas, protagonista en el margen libre de escritorio. */
+.season-hero-tree {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 19rem;
+  right: -1.25rem;
+  width: auto;
+  max-width: none;
+  height: 13rem;
+  opacity: 0.16;
+}
+
+@media (min-width: 768px) {
+  .season-hero-tree {
+    top: 11rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .season-hero-tree {
+    --season-tree-h: min(22rem, calc((50vw - 33rem) * 1.65));
+    top: 6.75rem;
+    right: max(0.5rem, calc((50vw - 32rem - var(--season-tree-h) * 0.741) / 2));
+    height: var(--season-tree-h);
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 1700px) {
+  .season-hero-tree {
+    /* El ancho del árbol (alto × 0.741) cabe en el margen libre a la derecha de la tarjeta. */
+    --season-tree-h: min(36rem, calc((50vw - 40rem) * 1.35));
+    top: auto;
+    right: max(0.5rem, calc((50vw - 38rem - var(--season-tree-h) * 0.741) / 2));
+    bottom: 20%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .svg-draw-line,
-  .wa-ambient-ring {
+  .wa-ambient-ring,
+  .season-logo-in,
+  .season-shimmer-once,
+  .season-cta-shimmer,
+  .season-breathe,
+  .season-hang {
     animation: none;
     stroke-dashoffset: 0;
   }
+
+  .season-snow,
+  .season-sleigh {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .season-fade {
+    transition-duration: 800ms !important;
+    transition-property: opacity !important;
   }
 }
