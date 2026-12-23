@@ -5,8 +5,10 @@ import { ANNOUNCEMENT_MODAL_ENABLED } from '../config/season';
 import { buildWhatsAppUrl } from '../utils/fiscalLogic';
 
 const SEEN_KEY = 'contacvs_honorarios_2027_seen';
-/** Margen tras la salida del splash navideño (1.8 s en pantalla + 0.7 s de fundido). */
-const SEASONAL_SPLASH_EXIT_MS = 2200;
+/** El splash navideño permanece 1.8 s y se desvanece en 0.7 s. */
+const SEASONAL_SPLASH_EXIT_MS = 2600;
+/** Si un splash no se desmonta, el aviso igual aparece encima. */
+const SPLASH_WAIT_LIMIT_MS = 4200;
 const WHATSAPP_MESSAGE =
   'Hola, tengo una duda sobre la actualización de honorarios 2027.';
 
@@ -22,54 +24,49 @@ function markSeen(): void {
   try {
     window.sessionStorage.setItem(SEEN_KEY, 'true');
   } catch {
-    // Si el navegador bloquea sessionStorage, el aviso simplemente puede volver a aparecer.
+    // Si el navegador bloquea sessionStorage, el aviso puede volver a mostrarse.
   }
 }
 
+function splashIsOnScreen(): boolean {
+  return Boolean(
+    document.querySelector('.season-splash') ||
+      document.querySelector('[data-testid="splash-screen"]')
+  );
+}
+
 /**
- * Aviso de honorarios 2027. Se muestra una vez por sesión y, si el splash
- * navideño está en pantalla, espera a que termine su salida.
+ * Aviso de honorarios 2027. Se abre una vez por sesión y permanece visible
+ * hasta que la persona lo cierra. La marca de sesión solo se guarda al cerrar.
  */
 export default function AnnouncementModal() {
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [entered, setEntered] = useState(false);
 
   useEffect(() => {
     if (!ANNOUNCEMENT_MODAL_ENABLED || readSeen()) {
       return;
     }
 
-    let cancelled = false;
     let timer = 0;
+    const startedAt = Date.now();
 
-    const splashVisible = () =>
-      Boolean(
-        document.querySelector('.season-splash') ||
-          document.querySelector('[data-testid="splash-screen"]')
-      );
-
-    const reveal = () => {
-      if (cancelled) {
-        return;
-      }
-      if (splashVisible()) {
-        timer = window.setTimeout(reveal, 80);
+    const revealWhenReady = () => {
+      const waitedTooLong = Date.now() - startedAt >= SPLASH_WAIT_LIMIT_MS;
+      if (splashIsOnScreen() && !waitedTooLong) {
+        timer = window.setTimeout(revealWhenReady, 100);
         return;
       }
       setOpen(true);
     };
 
-    // El splash navideño marca la sesión al montarse, así que la espera se decide por lo que ya está en pantalla.
-    const seasonalSplashVisible = Boolean(document.querySelector('.season-splash'));
-    timer = window.setTimeout(
-      reveal,
-      seasonalSplashVisible ? SEASONAL_SPLASH_EXIT_MS : 0
-    );
+    const initialDelay = document.querySelector('.season-splash')
+      ? SEASONAL_SPLASH_EXIT_MS
+      : 0;
+    timer = window.setTimeout(revealWhenReady, initialDelay);
 
     return () => {
-      cancelled = true;
       window.clearTimeout(timer);
     };
   }, []);
@@ -79,27 +76,24 @@ export default function AnnouncementModal() {
       return;
     }
 
-    const frame = window.requestAnimationFrame(() => setEntered(true));
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        markSeen();
-        setOpen(false);
+        handleClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.cancelAnimationFrame(frame);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
 
-  const close = () => {
+  const handleClose = () => {
     markSeen();
     setOpen(false);
   };
@@ -110,18 +104,14 @@ export default function AnnouncementModal() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity duration-300 ${
-        entered ? 'opacity-100' : 'opacity-0'
-      }`}
-      onClick={close}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      onClick={handleClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative w-full max-w-[360px] overflow-hidden rounded-3xl border border-[#C5A059]/35 bg-black shadow-2xl transition-[opacity,transform] duration-300 sm:max-w-[400px] ${
-          entered ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
-        }`}
+        className="relative w-full max-w-[360px] overflow-hidden rounded-3xl border border-[#C5A059]/35 bg-black shadow-2xl sm:max-w-[400px]"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id={titleId} className="sr-only">
@@ -131,7 +121,7 @@ export default function AnnouncementModal() {
         <button
           ref={closeButtonRef}
           type="button"
-          onClick={close}
+          onClick={handleClose}
           aria-label="Cerrar aviso"
           className="absolute top-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white transition-colors hover:bg-[#9E2A2B]"
         >
@@ -157,7 +147,7 @@ export default function AnnouncementModal() {
           </a>
           <button
             type="button"
-            onClick={close}
+            onClick={handleClose}
             className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-[#FAF9F6] transition-colors hover:border-[#C5A059]/50 hover:text-[#C5A059]"
           >
             Entendido

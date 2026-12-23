@@ -247,7 +247,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SeasonalSplash />
-      <AnnouncementModal />
       <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#18181B]">
         <Navbar
           onNavigateContact={handleGoToContact}
@@ -318,6 +317,7 @@ export default function App() {
           cycleKey={splashCycleKey}
         />
       </div>
+      <AnnouncementModal />
     </MotionConfig>
   );
 }
