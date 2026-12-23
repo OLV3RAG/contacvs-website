@@ -1,5 +1,8 @@
 export const CHRISTMAS_THEME_ENABLED = true;
 
+/** Aviso flotante de actualización de honorarios 2027 al entrar a la página. */
+export const ANNOUNCEMENT_MODAL_ENABLED = true;
+
 export const SEASON_CONFIG = {
   label: 'Cierre Fiscal 2026 · Felices Fiestas',
   badge: 'Temporada 2026',

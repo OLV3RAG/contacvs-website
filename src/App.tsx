@@ -15,6 +15,7 @@ import InstagramFeedSection from './components/InstagramFeedSection';
 import { ToneBridge } from './components/MotionPrimitives';
 import SplashScreen from './components/SplashScreen';
 import SeasonalSplash from './components/SeasonalSplash';
+import AnnouncementModal from './components/AnnouncementModal';
 import AmbientSnow from './components/AmbientSnow';
 import SantaSleigh from './components/SantaSleigh';
 import SuccessView from './components/SuccessView';
@@ -246,6 +247,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SeasonalSplash />
+      <AnnouncementModal />
       <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#18181B]">
         <Navbar
           onNavigateContact={handleGoToContact}
