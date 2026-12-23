@@ -4,7 +4,8 @@ import { INSTAGRAM_PROFILE_URL } from '../data/instagramFallback';
 import { useInstagramFeed } from '../hooks/useInstagramFeed';
 import type { InstagramPost } from '../types/instagram';
 import { RevealBlock } from './MotionPrimitives';
-import { CHRISTMAS_THEME_ENABLED, SEASON_CONFIG } from '../config/season';
+import { SEASON_CONFIG } from '../config/season';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 import { CandyCaneIcon } from './SeasonOrnaments';
 
 function cleanCaption(caption: string): string {
@@ -71,7 +72,7 @@ function PostCard({ post }: { post: InstagramPost }) {
   const href = post.permalink || INSTAGRAM_PROFILE_URL;
 
   return (
-    <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] ${CHRISTMAS_THEME_ENABLED ? 'transition-colors duration-300 hover:border-[#C5A059]/40' : ''}`}>
+    <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_12px_36px_rgba(17,17,17,0.06)] ${useSeasonalTheme().christmasActive ? 'transition-colors duration-300 hover:border-[#C5A059]/40' : ''}`}>
       <PostMedia post={post} />
       <div className="flex flex-1 flex-col gap-3 p-5">
         {dateLabel ? (
@@ -115,6 +116,7 @@ function SkeletonCard() {
 
 export default function InstagramFeedSection() {
   const { posts, loading } = useInstagramFeed();
+  const { christmasActive } = useSeasonalTheme();
 
   return (
     <section
@@ -130,7 +132,7 @@ export default function InstagramFeedSection() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
                 ACTUALIDAD Y TIPS FISCALES
               </p>
-              {CHRISTMAS_THEME_ENABLED && (
+              {christmasActive && (
                 <span className="inline-flex items-center gap-1.5">
                   <span className="rounded-full border border-[#C5A059]/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
                     {SEASON_CONFIG.badge}

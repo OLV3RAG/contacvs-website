@@ -6,7 +6,7 @@ import {
   STAGGER_STEP,
 } from './MotionPrimitives';
 import logoClaro from '../assets/images/logo.png';
-import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 import { SeasonSeal } from './SeasonOrnaments';
 
 const REACTIVE_ITEMS = [
@@ -30,6 +30,8 @@ const PILLARS = [
 ];
 
 export default function ValueProposition() {
+  const { christmasActive } = useSeasonalTheme();
+
   return (
     <section className="bg-[#FAF9F6] pt-6 pb-16 text-[#18181B] sm:pt-10 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -80,7 +82,7 @@ export default function ValueProposition() {
                 <h3 className="font-serif text-2xl font-semibold text-[#9E2A2B]">
                   Con el acompañamiento de CVS
                 </h3>
-                {CHRISTMAS_THEME_ENABLED ? (
+                {christmasActive ? (
                   <SeasonSeal alt="CVS" className="h-14 w-14" />
                 ) : (
                   <div className="rounded-lg overflow-hidden border border-[#C5A059]/30 bg-[#FAF9F6] shrink-0">

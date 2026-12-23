@@ -7,6 +7,8 @@ interface SplashScreenProps {
   fadingOut: boolean;
   durationMs: number;
   cycleKey: number;
+  message?: string;
+  newYear?: boolean;
 }
 
 export default function SplashScreen({
@@ -14,6 +16,8 @@ export default function SplashScreen({
   fadingOut,
   durationMs,
   cycleKey,
+  message,
+  newYear = false,
 }: SplashScreenProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -48,6 +52,19 @@ export default function SplashScreen({
             className="w-44 h-44 object-contain block"
           />
         </div>
+
+        {newYear && (
+          <p className="newyear-splash-year font-serif text-3xl font-semibold tracking-[0.28em] text-[#F5E6C4]">
+            2027
+            <span className="newyear-splash-flash" aria-hidden="true" />
+          </p>
+        )}
+
+        {message && (
+          <p className="mt-8 max-w-sm px-6 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
+            {message}
+          </p>
+        )}
 
         <div
           className="mt-8 h-[2px] w-32 bg-white/15 overflow-hidden rounded-full"

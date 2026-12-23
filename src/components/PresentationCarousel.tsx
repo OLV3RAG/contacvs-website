@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS, RevealBlock } from './MotionPrimitives';
 import logoOscuro from '../assets/images/logo-negro.png';
+import logoClaro from '../assets/images/logo.png';
 // Copia optimizada (720 px) de "Logo navideño CVS.png", recortada a formato cuadrado.
 import logoNavidad from '../assets/images/logo-navideno-cvs.jpg';
-import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 
 interface PresentationCarouselProps {
   onRequestAdvisory: () => void;
@@ -69,6 +70,8 @@ export default function PresentationCarousel({
   const [direction, setDirection] = useState(1);
   const shouldReduceMotion = useReducedMotion();
   const currentSlide = SLIDES[activeIndex];
+  const { theme, christmasActive } = useSeasonalTheme();
+  const newYear = theme === 'newyear';
 
   const handlePrev = () => {
     setDirection(-1);
@@ -113,7 +116,9 @@ export default function PresentationCarousel({
     <section
       id="inicio"
       aria-label="Presentación de CVS"
-      className="relative z-10 overflow-x-hidden bg-transparent pt-24 pb-6 text-[#FAF9F6] sm:pt-28 sm:pb-8 lg:pt-32"
+      className={`relative z-10 overflow-x-hidden bg-transparent pb-6 text-[#FAF9F6] sm:pb-8 ${
+        newYear ? 'pt-8 sm:pt-10 lg:pt-12' : 'pt-24 sm:pt-28 lg:pt-32'
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
@@ -161,7 +166,7 @@ export default function PresentationCarousel({
                   {currentSlide.hasMonogram ? (
                     <div className="flex flex-col items-center justify-center gap-6 py-2 text-center md:flex-row md:text-left">
                       <div className="min-w-0 max-w-xl">
-                        {CHRISTMAS_THEME_ENABLED && (
+                        {christmasActive && (
                           <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A059]">
                             <span
                               aria-hidden="true"
@@ -177,7 +182,7 @@ export default function PresentationCarousel({
                           {currentSlide.body}
                         </p>
                       </div>
-                      {CHRISTMAS_THEME_ENABLED ? (
+                      {christmasActive ? (
                         <div className="shrink-0 rounded-2xl border border-[#C5A059]/30 bg-[#FAF9F6] p-3">
                           <img
                             src={logoNavidad}
@@ -186,6 +191,20 @@ export default function PresentationCarousel({
                             height={720}
                             className="block max-h-40 w-auto object-contain mix-blend-multiply sm:max-h-48"
                           />
+                        </div>
+                      ) : newYear ? (
+                        <div className="relative shrink-0">
+                          <div className="newyear-logo-glow" aria-hidden="true" />
+                          <div className="newyear-logo-card relative shrink-0 rounded-2xl p-3">
+                            <img
+                              src={logoClaro}
+                              alt="CVS · Servicios contables y fiscales"
+                              className="block max-h-40 w-auto object-contain sm:max-h-48"
+                            />
+                            <span className="newyear-year-badge text-[10px] font-semibold tracking-[0.16em]">
+                              2027
+                            </span>
+                          </div>
                         </div>
                       ) : (
                         <div className="shrink-0 overflow-hidden rounded-xl border border-[#C5A059]/30 bg-black">
@@ -221,7 +240,7 @@ export default function PresentationCarousel({
                               className="flex items-stretch gap-3.5 text-sm sm:text-base text-[#FAF9F6]"
                             >
                               <span
-                                className="w-0.5 bg-[#C5A059] shrink-0"
+                                className={newYear ? 'newyear-divider shrink-0' : 'w-0.5 bg-[#C5A059] shrink-0'}
                                 aria-hidden="true"
                               />
                               <span>{bullet}</span>
@@ -261,14 +280,22 @@ export default function PresentationCarousel({
                     aria-current={isActive ? 'true' : undefined}
                     className="p-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] rounded"
                   >
-                    <motion.span
-                      animate={{
-                        width: isActive ? 32 : 8,
-                        backgroundColor: isActive ? '#C5A059' : '#52525B',
-                      }}
-                      transition={{ duration: 0.3, ease: EXECUTIVE_EASE }}
-                      className="block h-2 rounded-full"
-                    />
+                    {newYear ? (
+                      <motion.span
+                        animate={{ width: isActive ? 36 : 10 }}
+                        transition={{ duration: 0.3, ease: EXECUTIVE_EASE }}
+                        className={isActive ? 'newyear-carousel-active' : 'newyear-carousel-dot'}
+                      />
+                    ) : (
+                      <motion.span
+                        animate={{
+                          width: isActive ? 32 : 8,
+                          backgroundColor: isActive ? '#C5A059' : '#52525B',
+                        }}
+                        transition={{ duration: 0.3, ease: EXECUTIVE_EASE }}
+                        className="block h-2 rounded-full"
+                      />
+                    )}
                   </button>
                 );
               })}

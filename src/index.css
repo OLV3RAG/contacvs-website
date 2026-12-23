@@ -9,11 +9,11 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #18181b;
   }
 
@@ -289,7 +289,276 @@
   }
 }
 
+/* Año Nuevo: todo el rediseño vive bajo data-theme, así el corporativo y la Navidad no cambian. */
+html[data-theme='newyear'] {
+  scroll-padding-top: 5rem;
+}
+
+html[data-theme='newyear'] .newyear-announcement {
+  position: relative;
+  overflow: hidden;
+  color: #18181b;
+  background-image: linear-gradient(
+    105deg,
+    #b8922a 0%,
+    #f5e6c4 28%,
+    #d4af37 52%,
+    #f3e6c4 74%,
+    #c9a227 100%
+  );
+  background-size: 220% 100%;
+  animation: newyear-metal-shift 9s linear infinite;
+}
+
+html[data-theme='newyear'] .newyear-announcement::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 248, 236, 0.08) 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 248, 236, 0.08) 58%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: newyear-sheen 7.5s ease-in-out infinite;
+}
+
+html[data-theme='newyear'] .newyear-metal-text {
+  background-image: linear-gradient(100deg, #d4af37 0%, #f5e6c4 38%, #fff8ec 50%, #d4af37 72%, #f5e6c4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: newyear-metal-shift 8s linear infinite;
+}
+
+html[data-theme='newyear'] .newyear-hero-glow,
+html[data-theme='newyear'] .newyear-logo-glow {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(245, 230, 196, 0.22) 0%, rgba(212, 175, 55, 0.1) 38%, transparent 72%);
+}
+
+html[data-theme='newyear'] .newyear-hero-glow {
+  left: 8%;
+  top: 18%;
+  width: min(34rem, 78vw);
+  height: min(22rem, 52vw);
+}
+
+html[data-theme='newyear'] .newyear-logo-glow {
+  inset: -18%;
+  width: auto;
+  height: auto;
+}
+
+html[data-theme='newyear'] .newyear-logo-card {
+  position: relative;
+  border: 1px solid rgba(245, 230, 196, 0.55);
+  background: rgba(250, 249, 246, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.18),
+    0 18px 42px rgba(212, 175, 55, 0.2),
+    0 0 36px rgba(245, 230, 196, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme='newyear'] .newyear-year-badge {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  padding: 0.12rem 0.38rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  background-image: linear-gradient(120deg, #b8922a 0%, #f5e6c4 42%, #d4af37 70%, #f3e6c4 100%);
+  background-size: 180% 100%;
+  color: #18181b;
+  animation: newyear-metal-shift 7s linear infinite;
+}
+
+html[data-theme='newyear'] .newyear-cta {
+  position: relative;
+  overflow: hidden;
+  color: #18181b;
+  background-color: #d4af37;
+  background-image: linear-gradient(135deg, #c9a227 0%, #f5e6c4 38%, #d4af37 68%, #b8922a 100%);
+  box-shadow: 0 10px 24px -10px rgba(212, 175, 55, 0.55);
+}
+
+html[data-theme='newyear'] .newyear-cta:hover {
+  background-color: #e0c36a;
+  box-shadow: 0 12px 28px -8px rgba(212, 175, 55, 0.62);
+}
+
+html[data-theme='newyear'] .newyear-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 248, 236, 0.08) 40%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 248, 236, 0.08) 60%,
+    transparent 100%
+  );
+  transform: translateX(-130%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme='newyear'] .newyear-cta:hover::after {
+  transform: translateX(130%);
+}
+
+html[data-theme='newyear'] .newyear-glass {
+  border-color: rgba(212, 175, 55, 0.38);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(245, 230, 196, 0.12);
+}
+
+html[data-theme='newyear'] .newyear-secondary {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #f3e6c4;
+}
+
+html[data-theme='newyear'] .newyear-divider {
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, #d4af37 22%, #f5e6c4 50%, #d4af37 78%, transparent 100%);
+}
+
+html[data-theme='newyear'] .newyear-hairline {
+  height: 1px;
+  width: 2.4rem;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 28%, #f5e6c4 50%, #d4af37 72%, transparent 100%);
+}
+
+html[data-theme='newyear'] .newyear-carousel-dot,
+html[data-theme='newyear'] .newyear-carousel-active {
+  display: block;
+  height: 2px;
+  border-radius: 999px;
+}
+
+html[data-theme='newyear'] .newyear-carousel-dot {
+  background: rgba(82, 82, 91, 0.9);
+}
+
+html[data-theme='newyear'] .newyear-carousel-active {
+  background: linear-gradient(90deg, transparent 0%, #d4af37 18%, #f5e6c4 50%, #d4af37 82%, transparent 100%);
+}
+
+html[data-theme='newyear'] .newyear-sparkle {
+  width: 0.85rem;
+  height: 0.85rem;
+  opacity: 0.55;
+  animation: newyear-sparkle-pulse 3.6s ease-in-out infinite;
+}
+
+html[data-theme='newyear'] .newyear-sparkle-delay {
+  animation-delay: 1.4s;
+}
+
+html[data-theme='newyear'] .newyear-splash-year {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  color: #f5e6c4;
+  animation: newyear-year-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes newyear-year-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html[data-theme='newyear'] .newyear-splash-flash {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 30%, #fff8ec 50%, #d4af37 70%, transparent 100%);
+  transform: translateX(-110%);
+  animation: newyear-splash-flash 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+html[data-theme='newyear'] .newyear-diagnostic-card {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 16px 36px rgba(24, 24, 27, 0.06);
+}
+
+@keyframes newyear-metal-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes newyear-sheen {
+  0%,
+  62% {
+    transform: translateX(-120%);
+  }
+  82%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes newyear-sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes newyear-splash-flash {
+  from {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme='newyear'] .newyear-announcement,
+  html[data-theme='newyear'] .newyear-announcement::after,
+  html[data-theme='newyear'] .newyear-metal-text,
+  html[data-theme='newyear'] .newyear-year-badge,
+  html[data-theme='newyear'] .newyear-sparkle,
+  html[data-theme='newyear'] .newyear-splash-flash,
+  html[data-theme='newyear'] .newyear-splash-year {
+    animation: none;
+  }
+
+  html[data-theme='newyear'] .newyear-cta::after {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }

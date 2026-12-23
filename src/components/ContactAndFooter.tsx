@@ -19,7 +19,8 @@ import {
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS, RevealBlock } from './MotionPrimitives';
 import { InstagramIcon, TikTokIcon } from './SocialIcons';
 import logoOscuro from '../assets/images/logo-negro.png';
-import { CHRISTMAS_THEME_ENABLED, SEASON_CONFIG } from '../config/season';
+import { SEASON_CONFIG } from '../config/season';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 import AmbientSnow from './AmbientSnow';
 import ChristmasTree from './ChristmasTree';
 import {
@@ -52,6 +53,7 @@ export default function ContactAndFooter({
   ambientSnowActive = true,
   onToggleAmbientSnow,
 }: ContactAndFooterProps) {
+  const { christmasActive, copyrightYear } = useSeasonalTheme();
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
@@ -195,7 +197,7 @@ export default function ContactAndFooter({
       id="contacto"
       className="relative bg-[#18181B] pb-24 pt-14 text-[#FAF9F6] sm:pb-16 sm:pt-20 lg:pt-28"
     >
-      {CHRISTMAS_THEME_ENABLED && (
+      {christmasActive && (
         <>
           <AmbientSnow active={ambientSnowActive} seed={2027} />
           <HangingOrnaments
@@ -263,7 +265,7 @@ export default function ContactAndFooter({
           </div>
         </RevealBlock>
 
-        {CHRISTMAS_THEME_ENABLED && (
+        {christmasActive && (
           <div className="relative mb-8 overflow-hidden border border-[#C5A059]/30 bg-black/35 px-5 pb-5 pt-6 text-left sm:px-6">
             <CandyStripe className="absolute inset-x-0 top-0 h-1" />
             <div className="flex items-center justify-between gap-4">
@@ -563,7 +565,7 @@ export default function ContactAndFooter({
 
         {/* Minimalist Footer */}
         <div className="mt-16 pt-8 border-t border-zinc-800/90 text-center space-y-3">
-          {CHRISTMAS_THEME_ENABLED ? (
+          {christmasActive ? (
             <SeasonSeal
               alt="CVS · Servicios contables y fiscales"
               className="mx-auto h-9 w-9 sm:h-10 sm:w-10"
@@ -618,10 +620,10 @@ export default function ContactAndFooter({
           </div>
 
           <p className="text-[11px] text-zinc-500 pt-1">
-            © 2026 CVS · Servicios Contables y Fiscales
+            © {copyrightYear} CVS · Servicios Contables y Fiscales
           </p>
 
-          {CHRISTMAS_THEME_ENABLED && onToggleAmbientSnow && (
+          {christmasActive && onToggleAmbientSnow && (
             <div className="relative mx-auto mt-3 h-[5.8rem] w-[5.5rem]">
               {/* La corona cierra el pie de página y enmarca el interruptor de la nevada. */}
               <SeasonWreath className="pointer-events-none absolute inset-0 h-full w-full" />

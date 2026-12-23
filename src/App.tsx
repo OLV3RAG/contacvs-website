@@ -19,7 +19,9 @@ import AnnouncementModal from './components/AnnouncementModal';
 import AmbientSnow from './components/AmbientSnow';
 import SantaSleigh from './components/SantaSleigh';
 import SuccessView from './components/SuccessView';
-import { CHRISTMAS_THEME_ENABLED } from './config/season';
+import { SeasonalThemeProvider, useSeasonalTheme } from './hooks/useSeasonalTheme';
+import NewYearAnnouncementBar from './components/NewYearAnnouncementBar';
+import NewYearFireworks from './components/NewYearFireworks';
 import {
   CONTACT_EMAIL as GLOBAL_CONTACT_EMAIL,
   DEFAULT_WHATSAPP_MESSAGE,
@@ -39,6 +41,15 @@ export const INSTAGRAM_URL = GLOBAL_INSTAGRAM_URL;
 export const TIKTOK_URL = GLOBAL_TIKTOK_URL;
 
 export default function App() {
+  return (
+    <SeasonalThemeProvider>
+      <AppShell />
+    </SeasonalThemeProvider>
+  );
+}
+
+function AppShell() {
+  const { theme, christmasActive } = useSeasonalTheme();
   const [selectedService, setSelectedService] =
     useState<ServiceInterest>('Contabilidad empresarial');
   const [prefilledMessage, setPrefilledMessage] = useState('');
@@ -112,14 +123,14 @@ export default function App() {
       document.head.appendChild(iconLink);
     }
     // En temporada se usa el favicon navideño de /public; fuera de ella vuelve el logotipo habitual.
-    if (CHRISTMAS_THEME_ENABLED) {
+    if (christmasActive) {
       iconLink.type = 'image/jpeg';
       iconLink.href = `${import.meta.env.BASE_URL}favicon-navidad.jpg`;
     } else {
       iconLink.type = 'image/png';
       iconLink.href = logoOscuro;
     }
-  }, []);
+  }, [christmasActive]);
 
   useEffect(() => {
     if (!skipInitialSplash) {
@@ -246,8 +257,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <SeasonalSplash />
-      <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#18181B]">
+      {christmasActive && <SeasonalSplash />}
+      <div className="min-h-screen flex flex-col bg-[#18181B]">
+        {theme === 'newyear' && <NewYearAnnouncementBar />}
         <Navbar
           onNavigateContact={handleGoToContact}
           onNavigateSection={handleNavigateSection}
@@ -264,7 +276,8 @@ export default function App() {
           <>
             <main className="flex-1">
               <section className="relative isolate overflow-hidden bg-[#18181B]">
-                {CHRISTMAS_THEME_ENABLED && (
+                {theme === 'newyear' && <NewYearFireworks />}
+                {christmasActive && (
                   <>
                     <AmbientSnow active={ambientSnowActive} seed={2026} fadeBottom />
                     <SantaSleigh />
@@ -315,6 +328,12 @@ export default function App() {
           fadingOut={splashFadingOut}
           durationMs={splashDurationMs}
           cycleKey={splashCycleKey}
+          message={
+            theme === 'newyear'
+              ? 'Gracias por confiar en CVS en 2026 · Bienvenido 2027'
+              : undefined
+          }
+          newYear={theme === 'newyear'}
         />
       </div>
       <AnnouncementModal />

@@ -7,8 +7,10 @@ import {
   buildWhatsAppUrl,
 } from '../utils/fiscalLogic';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS } from './MotionPrimitives';
-import { CHRISTMAS_THEME_ENABLED } from '../config/season';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 import ChristmasTree from './ChristmasTree';
+import NewYearCountdown from './NewYearCountdown';
+import NewYearSparkle from './NewYearSparkle';
 
 interface HeroSectionProps {
   onScheduleClick: () => void;
@@ -24,6 +26,8 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const specialistWhatsappUrl = buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
+  const { theme, christmasActive, showCountdown, countdown } = useSeasonalTheme();
+  const newYear = theme === 'newyear';
 
   const itemVariants = {
     hidden: {
@@ -42,7 +46,13 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
   };
 
   return (
-    <section className="bg-transparent pt-2 text-[#FAF9F6] sm:pt-4">
+    <section className="relative bg-transparent pt-2 text-[#FAF9F6] sm:pt-4">
+      {newYear && (
+        <>
+          <NewYearSparkle className="left-4 top-1 z-20 sm:left-8" />
+          <NewYearSparkle className="newyear-sparkle-delay right-5 top-6 z-20 sm:right-10" />
+        </>
+      )}
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
         aria-hidden="true"
@@ -56,6 +66,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-[#18181B] via-[#18181B]/75 to-[#18181B]" />
+        {newYear && <div className="newyear-hero-glow" aria-hidden="true" />}
 
         <motion.div
           animate={
@@ -97,10 +108,11 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
       </div>
 
       {/* La posición y el tamaño por ancho de pantalla viven en .season-hero-tree (index.css). */}
-      {CHRISTMAS_THEME_ENABLED && <ChristmasTree className="season-hero-tree" />}
+      {christmasActive && <ChristmasTree className="season-hero-tree" />}
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
         <div className="min-w-0 max-w-3xl">
+          {showCountdown && <NewYearCountdown countdown={countdown} />}
           <motion.div
             custom={0}
             initial="hidden"
@@ -108,9 +120,9 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             variants={itemVariants}
             className="mb-6 flex items-center gap-3"
           >
-            <span className="h-px w-8 bg-[#C5A059]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A059] sm:text-sm">
-              CVS · Servicios contables y fiscales
+            <span className={newYear ? 'newyear-hairline' : 'h-px w-8 bg-[#C5A059]'} aria-hidden="true" />
+            <p className={`text-xs font-semibold uppercase tracking-[0.24em] sm:text-sm ${newYear ? 'newyear-metal-text' : 'text-[#C5A059]'}`}>
+              {newYear ? '• CIERRE FISCAL 2026 · INICIO 2027 •' : 'CVS · Servicios contables y fiscales'}
             </p>
           </motion.div>
 
@@ -131,8 +143,9 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             variants={itemVariants}
             className="mb-8 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
-            Contabilidad empresarial y asesoría fiscal con atención cercana, criterio
-            profesional y una visión integral de tu negocio.
+            {newYear
+              ? 'Servicios contables y fiscales con atención cercana y claridad para arrancar el ejercicio 2027 en orden.'
+              : 'Contabilidad empresarial y asesoría fiscal con atención cercana, criterio profesional y una visión integral de tu negocio.'}
           </motion.p>
 
           <motion.div
@@ -160,7 +173,9 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
           initial="hidden"
           animate="visible"
           variants={itemVariants}
-          className="min-w-0 rounded-3xl border border-[#C5A059]/25 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8"
+          className={`relative min-w-0 rounded-3xl border border-[#C5A059]/25 bg-white/[0.04] p-6 backdrop-blur-md sm:p-8 ${
+            newYear ? 'newyear-glass' : ''
+          }`}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059]">
             Contacto y diagnóstico
@@ -176,11 +191,13 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             <button
               type="button"
               onClick={onScheduleClick}
-              className={`relative inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 overflow-hidden rounded px-7 py-3.5 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${PRIMARY_CTA_CLASS}`}
+              className={`relative inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 overflow-hidden rounded px-7 py-3.5 text-sm font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${
+                newYear ? 'newyear-cta' : PRIMARY_CTA_CLASS
+              }`}
             >
-              <span className="relative z-[1]">Agenda una asesoría fiscal</span>
+              <span className="relative z-[1]">{newYear ? 'Planear mi 2027' : 'Agenda una asesoría fiscal'}</span>
               <ArrowRight className="relative z-[1] h-4 w-4" aria-hidden="true" />
-              {CHRISTMAS_THEME_ENABLED && (
+              {christmasActive && (
                 <span aria-hidden="true" className="season-cta-shimmer" />
               )}
             </button>
@@ -194,7 +211,7 @@ export default function HeroSection({ onScheduleClick }: HeroSectionProps) {
             </a>
             <a
               href="#diagnostico"
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded border border-[#C5A059]/40 px-7 py-3.5 text-sm font-semibold text-[#C5A059] transition-colors duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059]"
+              className={`inline-flex min-h-[48px] w-full items-center justify-center rounded border border-[#C5A059]/40 px-7 py-3.5 text-sm font-semibold text-[#C5A059] transition-colors duration-200 hover:border-[#C5A059] hover:text-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A059] ${newYear ? 'newyear-secondary' : ''}`}
             >
               Iniciar diagnóstico fiscal
             </a>

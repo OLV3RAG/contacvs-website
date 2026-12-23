@@ -2,6 +2,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import logoOscuro from '../assets/images/logo-negro.png';
 import { EXECUTIVE_EASE } from './MotionPrimitives';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
 
 interface SuccessViewProps {
   whatsappUrl: string;
@@ -13,11 +14,14 @@ export default function SuccessView({
   onReturnHome,
 }: SuccessViewProps) {
   const shouldReduceMotion = useReducedMotion();
+  const { theme } = useSeasonalTheme();
 
   return (
     <section
       aria-labelledby="success-view-title"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#000000] via-[#0B0B0D] to-[#161617] text-[#FAF9F6] px-4 sm:px-6 pt-24 pb-16"
+      className={`min-h-screen flex items-center justify-center bg-gradient-to-b from-[#000000] via-[#0B0B0D] to-[#161617] text-[#FAF9F6] px-4 sm:px-6 pb-16 ${
+        theme === 'newyear' ? 'pt-10' : 'pt-24'
+      }`}
     >
       <motion.div
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 16 }}

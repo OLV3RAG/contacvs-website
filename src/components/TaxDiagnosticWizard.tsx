@@ -22,6 +22,8 @@ import {
 } from '../utils/fiscalLogic';
 import { EXECUTIVE_EASE, PRIMARY_CTA_CLASS, RevealBlock } from './MotionPrimitives';
 import logoClaro from '../assets/images/logo.png';
+import { useSeasonalTheme } from '../hooks/useSeasonalTheme';
+import NewYearSparkle from './NewYearSparkle';
 
 interface TaxDiagnosticWizardProps {
   onApplyToContact: (service: ServiceInterest, summaryText: string) => void;
@@ -34,6 +36,7 @@ export default function TaxDiagnosticWizard({
   onApplyToContact,
   onCompleteWhatsAppSubmit,
 }: TaxDiagnosticWizardProps) {
+  const { theme } = useSeasonalTheme();
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState(1);
   const [state, setState] = useState<DiagnosticState>({
@@ -162,10 +165,19 @@ export default function TaxDiagnosticWizard({
         </RevealBlock>
 
         <RevealBlock delay={0.08}>
+          <div className={theme === 'newyear' ? 'relative' : undefined}>
+            {theme === 'newyear' && (
+              <>
+                <NewYearSparkle className="-left-1 -top-2 text-[#D4AF37]" />
+                <NewYearSparkle className="newyear-sparkle-delay -right-1 -bottom-2 text-[#D4AF37]" />
+              </>
+            )}
           <motion.div
             layout={!shouldReduceMotion}
             transition={{ duration: 0.35, ease: EXECUTIVE_EASE }}
-            className="bg-[#FAF9F6] border border-zinc-200 rounded-md p-6 sm:p-10 overflow-hidden"
+            className={`bg-[#FAF9F6] border border-zinc-200 rounded-md p-6 sm:p-10 overflow-hidden ${
+              theme === 'newyear' ? 'newyear-diagnostic-card' : ''
+            }`}
           >
             {/* Top progress bar & step indicator */}
             <div className="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-200">
@@ -210,7 +222,9 @@ export default function TaxDiagnosticWizard({
                   exit="exit"
                 >
                   <h3 className="font-serif text-2xl font-semibold text-[#18181B] mb-2">
-                    ¿Qué aspectos te gustaría revisar?
+                    {theme === 'newyear'
+                      ? '¿Qué prioridades fiscales quieres resolver para iniciar 2027?'
+                      : '¿Qué aspectos te gustaría revisar?'}
                   </h3>
                   <p className="text-sm text-zinc-600 mb-6">
                     Puedes seleccionar una o varias opciones según las prioridades de tu empresa.
@@ -489,6 +503,7 @@ export default function TaxDiagnosticWizard({
               )}
             </div>
           </motion.div>
+          </div>
         </RevealBlock>
         </div>
       </div>
